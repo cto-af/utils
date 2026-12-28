@@ -3,6 +3,7 @@ import {
   base64toU8,
   base64urltoU8,
   hexToU8,
+  u8compare,
   u8concat,
   u8equal,
   u8toBase64,
@@ -15,6 +16,26 @@ import {
 } from '../lib/u8.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
+test('u8compare orders unsigned bytes lexicographically', () => {
+  const bytes = Uint8Array.of(9, 0, 255, 1, 0, 254);
+  const ordered = [
+    new Uint8Array(),
+    bytes.subarray(1, 2),
+    bytes.subarray(4),
+    bytes.subarray(1, 3),
+    bytes.subarray(3, 4),
+  ];
+  for (const [i, a] of ordered.entries()) {
+    assert.equal(u8compare(a, a), 0);
+    assert.equal(u8compare(a, a.slice()), 0);
+    for (const b of ordered.slice(i + 1)) {
+      assert.equal(u8compare(a, b), -1);
+      assert.equal(u8compare(b, a), 1);
+    }
+  }
+  assert.deepEqual([...ordered].reverse().sort(u8compare), ordered);
+});
 
 test('u8equal compares only the bytes within each view', () => {
   const bytes = Uint8Array.of(0, 255, 0, 255);

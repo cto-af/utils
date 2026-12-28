@@ -135,6 +135,27 @@ export function uBigIntToU8(value: bigint): Uint8Array<ArrayBuffer> {
 }
 
 /**
+ * Compare byte arrays lexicographically. A prefix sorts before its extension.
+ *
+ * @param a First array.
+ * @param b Second array.
+ * @returns -1 if a precedes b, 1 if a follows b, or 0 for equal byte sequences.
+ */
+export function u8compare(a: Uint8Array, b: Uint8Array): number {
+  if (a === b) {
+    return 0;
+  }
+  const length = Math.min(a.length, b.length);
+  for (let i = 0; i < length; i++) {
+    const diff = a[i] - b[i];
+    if (diff !== 0) {
+      return Math.sign(diff);
+    }
+  }
+  return Math.sign(a.length - b.length);
+}
+
+/**
  * Compare two byte arrays, stopping at the first difference.
  *
  * @param a First array.

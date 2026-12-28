@@ -17,6 +17,8 @@ for (const size of [32, 1024, 16384]) {
     return bytes.subarray(start, start + (size / 4));
   });
   const copy = bytes.slice();
+  const first = bytes.slice();
+  first[0] = 0;
   const different = bytes.slice();
   different[size - 1] = 0;
 
@@ -41,6 +43,10 @@ for (const size of [32, 1024, 16384]) {
   run('u8toUBigInt DataView', () => impl.u8toUBigIntDV(bytes));
   run('uBigIntToU8', () => u8.uBigIntToU8(value));
   run('u8concat four chunks', () => u8.u8concat(chunks));
+  run('u8compare same reference', () => u8.u8compare(bytes, bytes), 100000);
+  run('u8compare equal copies', () => u8.u8compare(bytes, copy));
+  run('u8compare first byte differs', () => u8.u8compare(bytes, first), 100000);
+  run('u8compare last byte differs', () => u8.u8compare(bytes, different));
   run('u8equal same reference', () => u8.u8equal(bytes, bytes), 100000);
   run('u8equal equal copies', () => u8.u8equal(bytes, copy));
   run('u8equal last byte differs', () => u8.u8equal(bytes, different));
