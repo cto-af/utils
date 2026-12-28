@@ -3,6 +3,7 @@ import {
   asError,
   assertDisjoint,
   errCode,
+  hasOwn,
   isBigEndian,
   isCI,
   isErrno,
@@ -52,6 +53,23 @@ test('asError handles values that cannot be converted to strings', () => {
   const error = asError(value);
   assert.equal(error.message, 'Unknown error');
   assert.equal(error.cause, value);
+});
+
+test('hasOwn works with null prototypes and undefined values', () => {
+  const obj = Object.create(null);
+  obj.key = undefined;
+  assert.equal(hasOwn(obj, 'key'), true);
+  assert.equal(hasOwn(obj, 'missing'), false);
+  assert.equal(hasOwn(obj, 'toString'), false);
+});
+
+test('hasOwn ignores inherited properties and shadowed methods', () => {
+  const key = Symbol('key');
+  const obj = {hasOwnProperty: false, [key]: 0};
+  assert.equal(hasOwn(obj, 'hasOwnProperty'), true);
+  assert.equal(hasOwn(obj, 'toString'), false);
+  assert.equal(hasOwn(obj, key), true);
+  assert.equal(hasOwn([false], 0), true);
 });
 
 test('isErrno', () => {

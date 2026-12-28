@@ -59,6 +59,19 @@ export function asError(value: unknown): Error {
   }
 }
 
+/**
+ * Check for an own property, including on objects with a null prototype.
+ * @param obj Object to inspect.
+ * @param key Property key.
+ * @returns Whether the property belongs directly to the object.
+ */
+export function hasOwn<K extends PropertyKey>(
+  obj: object,
+  key: K
+): obj is {[P in K]: unknown} {
+  return Object.hasOwn(obj, key);
+}
+
 export interface ErrnoException extends Error {
   errno?: number | undefined;
   code?: string | undefined;
@@ -73,8 +86,7 @@ export interface ErrnoException extends Error {
  * @returns Type assertion.
  */
 export function isErrno(e: unknown): e is ErrnoException {
-  return (e instanceof Error) &&
-    Object.prototype.hasOwnProperty.call(e, 'code');
+  return (e instanceof Error) && hasOwn(e, 'code');
 }
 
 /**
