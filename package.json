@@ -22,6 +22,8 @@
     "url": "https://github.com/cto-af/utils/issues"
   },
   "scripts": {
+    "prebenchmark": "npm run ts",
+    "benchmark": "node --experimental-bench --bench --bench-warmup=4 --bench-samples=10 benchmarks/*.bench.js",
     "clean": "rm -rf coverage docs lib",
     "lint": "eslint .",
     "pretest": "npm run ts -- --inlineSourceMap",

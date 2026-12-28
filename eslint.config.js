@@ -24,4 +24,8 @@ export default [
   ...json,
   ...jts,
   ...markdown,
+  {
+    files: ['benchmarks/**/*.js'],
+    settings: {n: {version: '>=26.9.0'}},
+  },
 ];
