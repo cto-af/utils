@@ -2,6 +2,7 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
+    "types": ["node", "@cto.af/bench/node-bench"],
     "tsBuildInfoFile": "../.build/benchmarks.tsbuildinfo",
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true

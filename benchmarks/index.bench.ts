@@ -1,6 +1,6 @@
 import * as utils from '../lib/index.js';
 import {after, before, suite} from 'node:bench';
-import {measure} from './measure.ts';
+import {measure} from '@cto.af/bench';
 
 const error = Object.assign(new Error('missing'), {code: 'ENOENT', errno: -2});
 const options = {width: 100, height: 200, color: 'red', alpha: 1};

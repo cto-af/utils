@@ -20,7 +20,8 @@ Full [API documentation](http://cto-af.github.io/utils/) is available.
 
 Run `pnpm run benchmark` with Node.js 26.9 or later. The script builds the
 package and type-checks the benchmarks. The experimental `node:bench` runner
-executes the TypeScript files using native type stripping. Each result reports
+executes the TypeScript files using native type stripping. The suites use
+`@cto.af/bench` for measurement and reporting. Each result reports
 operations per second after four warmup samples and ten measured samples.
 
 The byte benchmarks use the same prepared inputs for each implementation

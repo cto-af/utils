@@ -190,6 +190,9 @@ importers:
 
   .:
     devDependencies:
+      '@cto.af/bench':
+        specifier: ^0.0.0
+        version: 0.0.0
       '@cto.af/eslint-config':
         specifier: ^7.0.7
         version: 7.0.7(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))
@@ -209,7 +212,7 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-jsdoc:
-        specifier: ^65.9.0
+        specifier: ^65.9.1
         version: 65.10.4(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
       rimraf:
         specifier: ^6.1.6
@@ -224,7 +227,7 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
       typescript-eslint:
-        specifier: ^8.76.0
+        specifier: ^8.77.0
         version: 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
 
 packages:
@@ -320,6 +323,10 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
+  '@cto.af/bench@0.0.0':
+    resolution: {integrity: sha512-xscdzaKsNqoJ+agE3xKRQefvxaIxKgG6xsbZKqZb390URpxQMwMd8vb003fVj04jrN7LrxtwKbKOJNS3Dpu9PQ==}
+    engines: {node: '>=26.9.0'}
+
   '@cto.af/eslint-config@7.0.7':
     resolution: {integrity: sha512-HUoLW9SjSDHSphfuuthXXulyW3Lc5LPA/Pv1o/2llIF+xDtUiE+bGb6OI/v+3cKPX6GL2oCJBgBLDWbsc8CrtQ==}
     engines: {node: '>=22'}
@@ -335,18 +342,18 @@ packages:
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
 
-  '@es-joy/escodegen@5.0.1':
-    resolution: {integrity: sha512-0sOnDSVMt7Zg5qmXz4ab1yOXrUi0QmSPqpm5d547puNdJxT0J+Xdip2F/5j07nuE1pW131AX5jFUvOIfZPYNRg==}
-    engines: {node: ^22.16.0 || >=24.0.0}
+  '@es-joy/escodegen@5.0.2':
+    resolution: {integrity: sha512-rrlLMiuSDijxlfyi4mwPcGemhHtxcRSNu0BR/L/yp6amphh4VntRCC8E4o1wcSsEjNyrkyQVCY+kxLX0um4Msw==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     hasBin: true
 
   '@es-joy/estraverse@7.1.1':
     resolution: {integrity: sha512-h2d737iS0LFAqypZOmXizu54qAbHofI/RpD30Zom03O6BCXKHuFevWKPcGarZbGq82h7qSBb5G6kLdhTMO+caw==}
     engines: {node: '>=4.0'}
 
-  '@es-joy/esutils@3.0.0':
-    resolution: {integrity: sha512-K8M2b2ixqOiF5B+qYJIWIznFtvbD8biX2mj31pXmXAaTRUUd2x6anAFZk4GVGXz7sX9tOkx+z6TaQc/paeVCeg==}
-    engines: {node: ^22.16.0 || >=24.0.0}
+  '@es-joy/esutils@3.0.1':
+    resolution: {integrity: sha512-zAzqqV/Av2LuPBiblMzAo0i4kn1ws+9gtJwberWn7c5XkbrhCwCyAH6ru1bhOaQ30A3HXgl00ZJaqKWUgYNCQA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@es-joy/jsdoccomment@1.2.14':
     resolution: {integrity: sha512-xgrHwTWw44XS2vGr8ED2JIebSm+F7L8xeWwN4q1x4OgA5yJSoIkzyg/fg1dJfYEn3cnDtBUgd0sS8YITegsBFA==}
@@ -1272,8 +1279,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-typescript@13.3.0':
-    resolution: {integrity: sha512-wauZGFmMtoRaBPGh0PPnRj356xfhVvFnCZ0f9YXpa+Vxw5e7Y5B34ErXwV8k87MWvAL9iNOqo2LyBRBdct+xig==}
+  '@putout/plugin-typescript@13.4.0':
+    resolution: {integrity: sha512-eEC99A46HUoOWhqzF57f7Lddnt/UbsFBeb9qKLdYC1Dqy5yk1JgayyV1UQsoAhepokIW1Kc5KsboJmDOxF2SBA==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -3448,6 +3455,8 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
+  '@cto.af/bench@0.0.0': {}
+
   '@cto.af/eslint-config@7.0.7(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))':
     dependencies:
       '@eslint/json': 2.1.2
@@ -3467,10 +3476,10 @@ snapshots:
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
-  '@es-joy/escodegen@5.0.1':
+  '@es-joy/escodegen@5.0.2':
     dependencies:
       '@es-joy/estraverse': 7.1.1
-      '@es-joy/esutils': 3.0.0
+      '@es-joy/esutils': 3.0.1
       '@es-joy/jsdoccomment': 1.2.14
       '@types/estree': 1.0.11
       esprima: 4.0.1
@@ -3480,7 +3489,7 @@ snapshots:
 
   '@es-joy/estraverse@7.1.1': {}
 
-  '@es-joy/esutils@3.0.0':
+  '@es-joy/esutils@3.0.1':
     dependencies:
       '@types/estree': 1.0.11
 
@@ -4371,7 +4380,7 @@ snapshots:
     dependencies:
       putout: 42.33.0(supports-color@7.2.0)
 
-  '@putout/plugin-typescript@13.3.0(putout@42.33.0(supports-color@7.2.0))':
+  '@putout/plugin-typescript@13.4.0(putout@42.33.0(supports-color@7.2.0))':
     dependencies:
       putout: 42.33.0(supports-color@7.2.0)
 
@@ -5081,7 +5090,7 @@ snapshots:
 
   eslint-plugin-jsdoc@65.10.4(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2):
     dependencies:
-      '@es-joy/escodegen': 5.0.1
+      '@es-joy/escodegen': 5.0.2
       '@es-joy/jsdoccomment': 1.2.14
       '@es-joy/resolve.exports': 1.2.0
       '@typescript-eslint/utils': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
@@ -6347,7 +6356,7 @@ snapshots:
       '@putout/plugin-try-catch': 8.5.0(putout@42.33.0(supports-color@7.2.0))
       '@putout/plugin-type-checker': 2.9.0(putout@42.33.0(supports-color@7.2.0))
       '@putout/plugin-types': 10.8.0(putout@42.33.0(supports-color@7.2.0))
-      '@putout/plugin-typescript': 13.3.0(putout@42.33.0(supports-color@7.2.0))
+      '@putout/plugin-typescript': 13.4.0(putout@42.33.0(supports-color@7.2.0))
       '@putout/plugin-variables': 2.10.1(putout@42.33.0(supports-color@7.2.0))
       '@putout/plugin-webpack': 4.0.0(putout@42.33.0(supports-color@7.2.0))
       '@putout/processor-css': 13.3.2(putout@42.33.0(supports-color@7.2.0))

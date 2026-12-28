@@ -71,8 +71,9 @@ without Node globals. Distinguish a Node smoke check from a browser run.
 ## Benchmarks
 
 Run `pnpm run benchmark` on Node.js 26.9+ with experimental `node:bench`.
-Node strips types directly from the suite and reporter. Use erasable syntax
-and add cases in `benchmarks/*.bench.ts` using `benchmarks/measure.ts`. Prepare
+Node strips types directly from the suites. Use erasable syntax and add cases
+in `benchmarks/*.bench.ts` with `measure` or `measureBytes` from `@cto.af/bench`.
+Use the published `@cto.af/bench/reporter` for results and comparisons. Prepare
 inputs outside timed loops. Compare native and fallback paths on identical
 data at 32 bytes, 1 KiB, and 16 KiB where applicable. Check correctness
 before comparing rates. Report the runtime and input size with results.

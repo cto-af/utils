@@ -2,6 +2,7 @@ minimumReleaseAgeExclude:
   - "@cto.af/eslint-config@7.0.7"
   - "@cto.af/ncurc@0.0.4"
   - glob@15.0.17
+  - "@cto.af/bench@0.0.0"
 overrides:
   "micromark-extension-math@3.1.0>katex": 0.19.4
   minimatch: ~11.0.28
