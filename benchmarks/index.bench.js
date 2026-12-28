@@ -11,6 +11,8 @@ const other = ['color', 'alpha'];
 
 measure('assert', () => utils.assert(options));
 measure('AssertionError', () => new utils.AssertionError(false), 1000);
+measure('asError existing error', () => utils.asError(error));
+measure('asError string', () => utils.asError('missing'), 1000);
 measure('isErrno', () => utils.isErrno(error));
 measure('errCode string', () => utils.errCode(error, 'ENOENT'));
 measure('errCode number', () => utils.errCode(error, -2));

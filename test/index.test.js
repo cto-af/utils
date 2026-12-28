@@ -1,5 +1,6 @@
 import {
   AssertionError,
+  asError,
   assertDisjoint,
   errCode,
   isBigEndian,
@@ -11,7 +12,47 @@ import {
 } from '../lib/index.js';
 import assert from 'node:assert/strict';
 import {endianness} from 'node:os';
+import {runInNewContext} from 'node:vm';
 import test from 'node:test';
+
+test('asError preserves existing errors', () => {
+  const error = new TypeError('invalid input');
+  assert.equal(asError(error), error);
+});
+
+test('asError preserves cross-realm errors', {
+  skip: typeof Error.isError !== 'function',
+}, () => {
+  const error = runInNewContext('new TypeError("invalid input")');
+  assert.equal(error instanceof Error, false);
+  assert.equal(asError(error), error);
+});
+
+test('asError falls back to instanceof', t => {
+  if (typeof Error.isError === 'function') {
+    t.mock.method(Error, 'isError');
+    delete Error.isError;
+  }
+  const error = new Error('local');
+  assert.equal(asError(error), error);
+  assert.equal(asError('failed').message, 'failed');
+});
+
+test('asError wraps thrown values and preserves the cause', () => {
+  for (const value of ['failed', 0, false, undefined, null, Symbol('x'), {}]) {
+    const error = asError(value);
+    assert(error instanceof Error);
+    assert.equal(error.message, String(value));
+    assert.equal(error.cause, value);
+  }
+});
+
+test('asError handles values that cannot be converted to strings', () => {
+  const value = Object.create(null);
+  const error = asError(value);
+  assert.equal(error.message, 'Unknown error');
+  assert.equal(error.cause, value);
+});
 
 test('isErrno', () => {
   const e = new Error('test');

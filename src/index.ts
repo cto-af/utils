@@ -38,6 +38,27 @@ export type Pretty<T> = {
   [K in keyof T]: T[K];
 } & {};
 
+/**
+ * Normalize a thrown value without losing the original error or stack.
+ * @param value Caught value.
+ * @returns The original Error or a new Error with the value as its cause.
+ */
+export function asError(value: unknown): Error {
+  try {
+    if (typeof Error.isError === 'function') {
+      if (Error.isError(value)) {
+        return value;
+      }
+    } else if (value instanceof Error) {
+      return value;
+    }
+    return new Error(String(value), {cause: value});
+  } catch {
+    // A proxy or custom coercion method can throw during inspection.
+    return new Error('Unknown error', {cause: value});
+  }
+}
+
 export interface ErrnoException extends Error {
   errno?: number | undefined;
   code?: string | undefined;
