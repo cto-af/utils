@@ -16,6 +16,7 @@ export default [
       '**/*.d.ts',
       'lib/**',
       'docs/**',
+      'benchmarks/results.json',
     ],
   },
   ...es6,
@@ -24,4 +25,8 @@ export default [
   ...json,
   ...jts,
   ...markdown,
+  {
+    files: ['benchmarks/**/*.ts'],
+    settings: {n: {version: '>=26.9.0'}},
+  },
 ];

@@ -1,4 +1,6 @@
+.build/
 .pnpm-store/
+benchmarks/results.json.*.tmp
 coverage/
 docs/
 lib/
