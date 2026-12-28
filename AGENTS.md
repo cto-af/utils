@@ -2,7 +2,8 @@
 
 Small, reusable TypeScript utilities for browsers and Node.js. Keep
 protocol-specific behavior in the consuming package. Check `git status` and
-preserve existing work, including staged changes.
+preserve existing work, including staged changes. Whenever you edit
+`.gitignore`, sort its entries while preserving order-dependent rules.
 
 ## Runtime requirements
 
@@ -45,13 +46,19 @@ Use the pnpm version pinned in `package.json`. Run commands from this
 repository root unless noted otherwise.
 
 - `pnpm install --frozen-lockfile` installs locked dependencies.
-- `pnpm run ts` compiles TypeScript and declarations. Rebuild before running
-  a focused test such as `node --test test/u8.test.js`.
-- `pnpm test` builds, runs the Node test suite with coverage, and rebuilds.
+- `pnpm run ts` runs `tsc -b` using the root project references. Shared
+  options live in `tsconfig.base.json`. The source project emits JavaScript
+  and declarations into `lib/`. The test and benchmark projects reference
+  the source project and use `noEmit`. All three projects store incremental
+  build metadata in `.build/`. Rebuild before running a focused test such
+  as `node --test test/u8.test.ts`.
+- Tests use native type stripping (Node 22.18+ on the 22.x line). Use only
+  erasable syntax.
+- `pnpm test` builds, type-checks tests, runs the Node test suite with coverage, and rebuilds.
   `pnpm run test:all` exercises Node 22, 24, and 26.
-- `pnpm run lint` includes JavaScript tests and benchmarks.
+- `pnpm run lint` includes TypeScript tests and benchmarks.
 - `pnpm run docs` generates TypeDoc documentation. `pnpm run build` runs
-  tests, lint, documentation generation, and a package dry run.
+  tests, lint, documentation generation, and benchmarks.
 
 Add regression tests for fixes. Exercise the public API and test native and
 fallback implementations against shared expectations, even on runtimes
@@ -64,7 +71,8 @@ without Node globals. Distinguish a Node smoke check from a browser run.
 ## Benchmarks
 
 Run `pnpm run benchmark` on Node.js 26.9+ with experimental `node:bench`.
-Add cases in `benchmarks/*.bench.js` using `benchmarks/measure.js`. Prepare
+Node strips types directly from the suite and reporter. Use erasable syntax
+and add cases in `benchmarks/*.bench.ts` using `benchmarks/measure.ts`. Prepare
 inputs outside timed loops. Compare native and fallback paths on identical
 data at 32 bytes, 1 KiB, and 16 KiB where applicable. Check correctness
 before comparing rates. Report the runtime and input size with results.

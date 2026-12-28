@@ -1,7 +1,7 @@
+.build/
 .pnpm-store/
+benchmarks/results.json.*.tmp
 coverage/
 docs/
 lib/
 node_modules/
-benchmarks/results.json
-benchmarks/results.json.*.tmp

@@ -1,16 +1,16 @@
 import * as utils from '../lib/index.js';
 import {after, before, suite} from 'node:bench';
-import {measure} from './measure.js';
+import {measure} from './measure.ts';
 
 const error = Object.assign(new Error('missing'), {code: 'ENOENT', errno: -2});
 const options = {width: 100, height: 200, color: 'red', alpha: 1};
 const defaults = {width: 0, height: 0};
-const keys = Object.keys(defaults);
+const keys = Object.keys(defaults) as (keyof typeof defaults)[];
 const names = utils.nameSet(defaults);
 const other = ['color', 'alpha'];
 
 measure('assert', () => utils.assert(options));
-measure('AssertionError', () => new utils.AssertionError(false), 1000);
+measure('AssertionError', () => new utils.AssertionError(false, true), 1000);
 measure('asError existing error', () => utils.asError(error));
 measure('asError string', () => utils.asError('missing'), 1000);
 const dictionary = Object.assign(Object.create(null), options);
@@ -30,8 +30,11 @@ measure('promiseWithResolvers native', utils.promiseWithResolvers);
 
 suite('fallback', () => {
   const descriptor = Object.getOwnPropertyDescriptor(Promise, 'withResolvers');
+  if (!descriptor) {
+    throw new Error('Expected native Promise.withResolvers');
+  }
   before(() => {
-    delete Promise.withResolvers;
+    Reflect.deleteProperty(Promise, 'withResolvers');
   });
   after(() => {
     Object.defineProperty(Promise, 'withResolvers', descriptor);

@@ -1,0 +1,1740 @@
+{
+  "timestamp": "2026-12-28T17:45:25.559Z",
+  "node": "v26.15.1",
+  "results": {
+    "assert": {
+      "mean": 858484073.8072813,
+      "median": 860986001.9166216,
+      "min": 832466181.0613943,
+      "max": 879120879.1208792,
+      "stddev": 12216262.171843406,
+      "coefficientOfVariation": 0.01423003937355022,
+      "confidenceInterval": {
+        "lower": 849272405.9790039,
+        "upper": 867695741.6355588
+      },
+      "medianConfidenceInterval": {
+        "lower": 844184411.963391,
+        "upper": 867055112.814591
+      },
+      "skewness": -0.5964164732474992
+    },
+    "AssertionError": {
+      "mean": 741158.2359051434,
+      "median": 755586.64074556,
+      "min": 672608.0376660501,
+      "max": 774118.4339274435,
+      "stddev": 36760.311468248125,
+      "coefficientOfVariation": 0.04959846587059024,
+      "confidenceInterval": {
+        "lower": 713439.0702960308,
+        "upper": 768877.401514256
+      },
+      "medianConfidenceInterval": {
+        "lower": 679754.072063,
+        "upper": 773794.562047
+      },
+      "skewness": -0.8390241597190415
+    },
+    "asError existing error": {
+      "mean": 80409253.72862838,
+      "median": 80631665.0186976,
+      "min": 77597037.03473786,
+      "max": 82892964.45964149,
+      "stddev": 1405147.238766526,
+      "coefficientOfVariation": 0.01747494440762664,
+      "confidenceInterval": {
+        "lower": 79349652.28987096,
+        "upper": 81468855.1673858
+      },
+      "medianConfidenceInterval": {
+        "lower": 78526497.685503,
+        "upper": 81585588.142079
+      },
+      "skewness": -0.42512836364330053
+    },
+    "asError string": {
+      "mean": 772086.8306776236,
+      "median": 775996.713202556,
+      "min": 736354.793411981,
+      "max": 795729.1624393555,
+      "stddev": 17397.92563454191,
+      "coefficientOfVariation": 0.022533638631386296,
+      "confidenceInterval": {
+        "lower": 758967.9666981354,
+        "upper": 785205.6946571117
+      },
+      "medianConfidenceInterval": {
+        "lower": 755217.989631,
+        "upper": 788982.136831
+      },
+      "skewness": -0.587619391062713
+    },
+    "hasOwn object": {
+      "mean": 79840014.8788445,
+      "median": 80412313.00872254,
+      "min": 73716902.03244871,
+      "max": 84727811.90425757,
+      "stddev": 3797203.8703339505,
+      "coefficientOfVariation": 0.04756015985337835,
+      "confidenceInterval": {
+        "lower": 76976667.88610023,
+        "upper": 82703361.87158877
+      },
+      "medianConfidenceInterval": {
+        "lower": 75280039.280639,
+        "upper": 83691195.858943
+      },
+      "skewness": -0.23214682872414863
+    },
+    "hasOwn null prototype": {
+      "mean": 85985436.65055905,
+      "median": 85859239.8517937,
+      "min": 81674323.6345074,
+      "max": 89262442.29183106,
+      "stddev": 1912448.3503719736,
+      "coefficientOfVariation": 0.022241537926289513,
+      "confidenceInterval": {
+        "lower": 84543340.50867802,
+        "upper": 87427532.79244012
+      },
+      "medianConfidenceInterval": {
+        "lower": 85209466.798079,
+        "upper": 87989921.251327
+      },
+      "skewness": -0.5311904207608171
+    },
+    "isErrno": {
+      "mean": 83292288.38273528,
+      "median": 83809196.1451431,
+      "min": 79080014.74051474,
+      "max": 86601905.76153818,
+      "stddev": 2116486.858331031,
+      "coefficientOfVariation": 0.025410357902589862,
+      "confidenceInterval": {
+        "lower": 81696406.01997736,
+        "upper": 84888170.7454932
+      },
+      "medianConfidenceInterval": {
+        "lower": 80335215.788031,
+        "upper": 85321672.818687
+      },
+      "skewness": -0.5734596809424632
+    },
+    "errCode string": {
+      "mean": 82730691.89903308,
+      "median": 83138029.78177655,
+      "min": 80580177.27639002,
+      "max": 83772580.89918138,
+      "stddev": 1145228.877666545,
+      "coefficientOfVariation": 0.013842853859656043,
+      "confidenceInterval": {
+        "lower": 81867160.72929965,
+        "upper": 83594223.06876652
+      },
+      "medianConfidenceInterval": {
+        "lower": 81163607.605247,
+        "upper": 83749177.917439
+      },
+      "skewness": -0.6351859702181697
+    },
+    "errCode number": {
+      "mean": 82304354.0267915,
+      "median": 83034678.71562815,
+      "min": 79147862.45367871,
+      "max": 84370385.99451591,
+      "stddev": 1953499.3058418443,
+      "coefficientOfVariation": 0.023735066375783063,
+      "confidenceInterval": {
+        "lower": 80831335.7317304,
+        "upper": 83777372.3218526
+      },
+      "medianConfidenceInterval": {
+        "lower": 79229261.709311,
+        "upper": 84260815.896575
+      },
+      "skewness": -0.5047904409026563
+    },
+    "isCI": {
+      "mean": 1487745.7180562443,
+      "median": 1488591.52738357,
+      "min": 1454139.9874391388,
+      "max": 1513727.464571587,
+      "stddev": 15809.466004603262,
+      "coefficientOfVariation": 0.010626457070404813,
+      "confidenceInterval": {
+        "lower": 1475823.8497201584,
+        "upper": 1499667.5863923307
+      },
+      "medianConfidenceInterval": {
+        "lower": 1474348.187647,
+        "upper": 1503825.756159
+      },
+      "skewness": -0.45707832503360835
+    },
+    "isBigEndian": {
+      "mean": 5937673.038081277,
+      "median": 6011500.366095196,
+      "min": 4785881.572786176,
+      "max": 6847341.533344362,
+      "stddev": 522283.6601140821,
+      "coefficientOfVariation": 0.08796100033875474,
+      "confidenceInterval": {
+        "lower": 5543846.036728137,
+        "upper": 6331500.039434419
+      },
+      "medianConfidenceInterval": {
+        "lower": 5471922.552831,
+        "upper": 6305582.415871
+      },
+      "skewness": -0.5570326783504765
+    },
+    "nameSet": {
+      "mean": 19406600.337008808,
+      "median": 19459833.48912801,
+      "min": 18395598.44836806,
+      "max": 19949296.867082622,
+      "stddev": 448267.74268604605,
+      "coefficientOfVariation": 0.023098725943832096,
+      "confidenceInterval": {
+        "lower": 19068577.25875714,
+        "upper": 19744623.415260475
+      },
+      "medianConfidenceInterval": {
+        "lower": 18978118.303743,
+        "upper": 19840332.988415
+      },
+      "skewness": -0.8762096653902218
+    },
+    "assertDisjoint": {
+      "mean": 8465651.7227077,
+      "median": 8468158.055308603,
+      "min": 8053423.188060317,
+      "max": 8845322.72602232,
+      "stddev": 227878.02063378325,
+      "coefficientOfVariation": 0.026917953643490724,
+      "confidenceInterval": {
+        "lower": 8293820.771801593,
+        "upper": 8637482.673613809
+      },
+      "medianConfidenceInterval": {
+        "lower": 8210467.520511,
+        "upper": 8693450.014719
+      },
+      "skewness": -0.12348105390209851
+    },
+    "select defaults": {
+      "mean": 2717943.0636861376,
+      "median": 2782804.2213982316,
+      "min": 2130908.9839762035,
+      "max": 2850355.7529015196,
+      "stddev": 198082.40828935563,
+      "coefficientOfVariation": 0.07287952824909867,
+      "confidenceInterval": {
+        "lower": 2568579.1959280437,
+        "upper": 2867306.9314442305
+      },
+      "medianConfidenceInterval": {
+        "lower": 2718731.075583,
+        "upper": 2799077.163007
+      },
+      "skewness": -2.5464733250204756
+    },
+    "select array": {
+      "mean": 3070883.9477635184,
+      "median": 3091488.2734818133,
+      "min": 2989201.5095467623,
+      "max": 3117774.5574630797,
+      "stddev": 48351.66626381834,
+      "coefficientOfVariation": 0.015745194897069353,
+      "confidenceInterval": {
+        "lower": 3034423.756515311,
+        "upper": 3107344.139011725
+      },
+      "medianConfidenceInterval": {
+        "lower": 2996779.876351,
+        "upper": 3114304.274431
+      },
+      "skewness": -0.7285648853105613
+    },
+    "select set": {
+      "mean": 3480387.550404396,
+      "median": 3477933.077787618,
+      "min": 3390836.2649938543,
+      "max": 3545050.8608447006,
+      "stddev": 37923.18465141996,
+      "coefficientOfVariation": 0.01089625339195733,
+      "confidenceInterval": {
+        "lower": 3451791.0356642976,
+        "upper": 3508984.0651444932
+      },
+      "medianConfidenceInterval": {
+        "lower": 3456777.584639,
+        "upper": 3512276.615167
+      },
+      "skewness": -0.7692830443989079
+    },
+    "promiseWithResolvers native": {
+      "mean": 33147745.534026593,
+      "median": 33414787.054014742,
+      "min": 31006550.133715745,
+      "max": 34477800.95069088,
+      "stddev": 1145473.9043549823,
+      "coefficientOfVariation": 0.03455661571853019,
+      "confidenceInterval": {
+        "lower": 32283992.089847695,
+        "upper": 34011498.9782055
+      },
+      "medianConfidenceInterval": {
+        "lower": 31132070.445055,
+        "upper": 34113717.272575
+      },
+      "skewness": -0.8891241190781775
+    },
+    "promiseWithResolvers fallback": {
+      "mean": 41474387.98278393,
+      "median": 41159570.07435553,
+      "min": 39209274.404930644,
+      "max": 44344265.82081457,
+      "stddev": 1752132.2810734801,
+      "coefficientOfVariation": 0.04224612746065819,
+      "confidenceInterval": {
+        "lower": 40153177.718834944,
+        "upper": 42795598.24673291
+      },
+      "medianConfidenceInterval": {
+        "lower": 39423773.245439,
+        "upper": 43944763.195391
+      },
+      "skewness": 0.305527238318351
+    },
+    "toDataView buffer (32 B)": {
+      "mean": 17380868.35681793,
+      "median": 17503515.403242625,
+      "min": 16691587.20636577,
+      "max": 17630076.911210526,
+      "stddev": 325286.0132890638,
+      "coefficientOfVariation": 0.0187151761702093,
+      "confidenceInterval": {
+        "lower": 17135594.363734666,
+        "upper": 17626142.349901203
+      },
+      "medianConfidenceInterval": {
+        "lower": 16805938.593791,
+        "upper": 17628290.613247
+      },
+      "skewness": -1.3461172378951136
+    },
+    "toDataView typed array (32 B)": {
+      "mean": 16396404.651843736,
+      "median": 16368624.18455659,
+      "min": 16254876.46293888,
+      "max": 16532570.983420145,
+      "stddev": 100034.3792488544,
+      "coefficientOfVariation": 0.006100994783487841,
+      "confidenceInterval": {
+        "lower": 16320969.745944565,
+        "upper": 16471839.557742907
+      },
+      "medianConfidenceInterval": {
+        "lower": 16256115.671039,
+        "upper": 16522269.425663
+      },
+      "skewness": 0.04024384909032899
+    },
+    "toDataView DataView (32 B)": {
+      "mean": 130931878.59928069,
+      "median": 132952974.53051339,
+      "min": 124733693.56424034,
+      "max": 134303181.3737604,
+      "stddev": 3608863.5283025443,
+      "coefficientOfVariation": 0.02756290955961561,
+      "confidenceInterval": {
+        "lower": 128210624.26178636,
+        "upper": 133653132.93677501
+      },
+      "medianConfidenceInterval": {
+        "lower": 126050847.686655,
+        "upper": 134281078.767615
+      },
+      "skewness": -0.5621835795648523
+    },
+    "utf8ToU8 (32 B)": {
+      "mean": 9133541.992302915,
+      "median": 9226581.929501154,
+      "min": 8449988.7180479,
+      "max": 9302484.031227821,
+      "stddev": 244222.8166527196,
+      "coefficientOfVariation": 0.026739113572646057,
+      "confidenceInterval": {
+        "lower": 8949389.701439157,
+        "upper": 9317694.283166677
+      },
+      "medianConfidenceInterval": {
+        "lower": 8964066.508799,
+        "upper": 9273975.242751
+      },
+      "skewness": -2.137985000866872
+    },
+    "u8toUtf8 (32 B)": {
+      "mean": 8410469.795681098,
+      "median": 8466385.31949595,
+      "min": 8177348.236297614,
+      "max": 8569786.168561794,
+      "stddev": 145054.42529717556,
+      "coefficientOfVariation": 0.017246887370270705,
+      "confidenceInterval": {
+        "lower": 8301086.970897771,
+        "upper": 8519852.620464422
+      },
+      "medianConfidenceInterval": {
+        "lower": 8198589.251583,
+        "upper": 8543461.703679
+      },
+      "skewness": -0.5521519628161735
+    },
+    "hexToU8 native (32 B)": {
+      "mean": 5299271.396598188,
+      "median": 5334383.185113765,
+      "min": 2635354.6726717064,
+      "max": 6533564.172109808,
+      "stddev": 1179714.6022656746,
+      "coefficientOfVariation": 0.2226182646586057,
+      "confidenceInterval": {
+        "lower": 4409702.639899379,
+        "upper": 6188840.153296998
+      },
+      "medianConfidenceInterval": {
+        "lower": 4601487.032319,
+        "upper": 6453423.243263
+      },
+      "skewness": -0.8357586646434684
+    },
+    "hexToU8 fallback (32 B)": {
+      "mean": 1055083.5422285257,
+      "median": 1053257.6585679997,
+      "min": 1044211.1971957218,
+      "max": 1069892.5389459594,
+      "stddev": 9239.153757638338,
+      "coefficientOfVariation": 0.008756798289283886,
+      "confidenceInterval": {
+        "lower": 1048116.2799791812,
+        "upper": 1062050.8044778702
+      },
+      "medianConfidenceInterval": {
+        "lower": 1045027.618815,
+        "upper": 1067727.192063
+      },
+      "skewness": 0.4384485883208394
+    },
+    "u8toHex native (32 B)": {
+      "mean": 37519883.7008329,
+      "median": 37775641.85945832,
+      "min": 35108583.96735142,
+      "max": 38159653.80548452,
+      "stddev": 875650.3988910891,
+      "coefficientOfVariation": 0.02333830258838597,
+      "confidenceInterval": {
+        "lower": 36859588.21777491,
+        "upper": 38180179.183890894
+      },
+      "medianConfidenceInterval": {
+        "lower": 36859409.334271,
+        "upper": 38119176.929279
+      },
+      "skewness": -2.02056929398685
+    },
+    "u8toHex fallback (32 B)": {
+      "mean": 1515203.041373896,
+      "median": 1520859.8638661418,
+      "min": 1492711.3702623907,
+      "max": 1527212.5146415348,
+      "stddev": 10946.130030249662,
+      "coefficientOfVariation": 0.0072242001443742895,
+      "confidenceInterval": {
+        "lower": 1506949.8030093566,
+        "upper": 1523456.2797384348
+      },
+      "medianConfidenceInterval": {
+        "lower": 1503565.709311,
+        "upper": 1525795.520511
+      },
+      "skewness": -0.7314432053806649
+    },
+    "base64toU8 native (32 B)": {
+      "mean": 3428022.139538776,
+      "median": 3551218.0743242074,
+      "min": 2395912.734318591,
+      "max": 3692775.6695128055,
+      "stddev": 382193.9944424791,
+      "coefficientOfVariation": 0.11149111029192521,
+      "confidenceInterval": {
+        "lower": 3139828.086979244,
+        "upper": 3716216.1920983084
+      },
+      "medianConfidenceInterval": {
+        "lower": 3095631.233023,
+        "upper": 3674797.506559
+      },
+      "skewness": -1.91758963089918
+    },
+    "base64toU8 fallback (32 B)": {
+      "mean": 7846562.964551496,
+      "median": 7921837.200641794,
+      "min": 7347908.9584034085,
+      "max": 8011980.80625936,
+      "stddev": 194059.6218858854,
+      "coefficientOfVariation": 0.024731799485021744,
+      "confidenceInterval": {
+        "lower": 7700230.523636882,
+        "upper": 7992895.40546611
+      },
+      "medianConfidenceInterval": {
+        "lower": 7731343.785983,
+        "upper": 8008973.156351
+      },
+      "skewness": -1.5231288512522578
+    },
+    "u8toBase64 native (32 B)": {
+      "mean": 7625663.585226074,
+      "median": 9306130.297397375,
+      "min": 2451654.6761190444,
+      "max": 10264860.208317017,
+      "stddev": 2849006.398968071,
+      "coefficientOfVariation": 0.37360766930339323,
+      "confidenceInterval": {
+        "lower": 5477366.5311445175,
+        "upper": 9773960.63930763
+      },
+      "medianConfidenceInterval": {
+        "lower": 2522387.316735,
+        "upper": 9935601.532927
+      },
+      "skewness": -0.9414210673197484
+    },
+    "u8toBase64 fallback (32 B)": {
+      "mean": 7608207.441042604,
+      "median": 7670532.274175404,
+      "min": 7338857.782754759,
+      "max": 7754363.130805182,
+      "stddev": 139878.0366377693,
+      "coefficientOfVariation": 0.018385150210704675,
+      "confidenceInterval": {
+        "lower": 7502733.191804384,
+        "upper": 7713681.690280824
+      },
+      "medianConfidenceInterval": {
+        "lower": 7467371.069439,
+        "upper": 7753858.809855
+      },
+      "skewness": -0.5773015922252349
+    },
+    "base64urltoU8 native (32 B)": {
+      "mean": 3162984.1118708206,
+      "median": 3287003.8540516384,
+      "min": 2536100.227349683,
+      "max": 3399434.603314573,
+      "stddev": 272630.36362238985,
+      "coefficientOfVariation": 0.08619403511993498,
+      "confidenceInterval": {
+        "lower": 2957406.849360529,
+        "upper": 3368561.3743811124
+      },
+      "medianConfidenceInterval": {
+        "lower": 2913028.014079,
+        "upper": 3397101.027327
+      },
+      "skewness": -1.0606830157532614
+    },
+    "base64urltoU8 fallback (32 B)": {
+      "mean": 3760356.843298518,
+      "median": 3786702.1798943714,
+      "min": 3412918.8059033663,
+      "max": 3924350.8557451353,
+      "stddev": 148730.8636418641,
+      "coefficientOfVariation": 0.03955232703697344,
+      "confidenceInterval": {
+        "lower": 3648204.9751865505,
+        "upper": 3872508.7114104847
+      },
+      "medianConfidenceInterval": {
+        "lower": 3601749.508095,
+        "upper": 3906809.626623
+      },
+      "skewness": -1.0830943631984302
+    },
+    "u8toBase64url native (32 B)": {
+      "mean": 8294974.257017592,
+      "median": 8339196.19653712,
+      "min": 8064232.319192789,
+      "max": 8587472.427079994,
+      "stddev": 151276.10849401995,
+      "coefficientOfVariation": 0.018237079924152817,
+      "confidenceInterval": {
+        "lower": 8180903.5120687215,
+        "upper": 8409045.001966462
+      },
+      "medianConfidenceInterval": {
+        "lower": 8128091.389951,
+        "upper": 8407734.026239
+      },
+      "skewness": 0.19608413952558035
+    },
+    "u8toBase64url fallback (32 B)": {
+      "mean": 7697961.367574846,
+      "median": 7705859.728157297,
+      "min": 7436427.3739866195,
+      "max": 7943838.458476426,
+      "stddev": 183704.0980595621,
+      "coefficientOfVariation": 0.023863993242854625,
+      "confidenceInterval": {
+        "lower": 7559439.951560651,
+        "upper": 7836482.783589042
+      },
+      "medianConfidenceInterval": {
+        "lower": 7441936.809983,
+        "upper": 7915322.736639
+      },
+      "skewness": -0.13667298553692409
+    },
+    "u8toUBigInt native hex (32 B)": {
+      "mean": 7979225.512512689,
+      "median": 7974366.161351364,
+      "min": 7832207.947415596,
+      "max": 8114072.448207415,
+      "stddev": 81439.947171731,
+      "coefficientOfVariation": 0.01020649774141867,
+      "confidenceInterval": {
+        "lower": 7917814.234233249,
+        "upper": 8040636.79079213
+      },
+      "medianConfidenceInterval": {
+        "lower": 7896330.928127,
+        "upper": 8106213.900287
+      },
+      "skewness": 0.12469091831497844
+    },
+    "u8toUBigInt DataView (32 B)": {
+      "mean": 9059385.074917145,
+      "median": 9145450.755985286,
+      "min": 8835619.670363005,
+      "max": 9231072.610747237,
+      "stddev": 167769.19460958545,
+      "coefficientOfVariation": 0.018518828068594912,
+      "confidenceInterval": {
+        "lower": 8932878.461155662,
+        "upper": 9185891.688678624
+      },
+      "medianConfidenceInterval": {
+        "lower": 8846357.561343,
+        "upper": 9215724.748799
+      },
+      "skewness": -0.3213089740938249
+    },
+    "uBigIntToU8 (32 B)": {
+      "mean": 4166101.819367497,
+      "median": 4799314.7918470595,
+      "min": 2368414.338360745,
+      "max": 4934630.601456295,
+      "stddev": 894233.565176049,
+      "coefficientOfVariation": 0.21464515365872952,
+      "confidenceInterval": {
+        "lower": 3491802.5807912373,
+        "upper": 4840401.057943758
+      },
+      "medianConfidenceInterval": {
+        "lower": 3131568.029695,
+        "upper": 4855628.300287
+      },
+      "skewness": -0.7938092966081934
+    },
+    "u8concat four chunks (32 B)": {
+      "mean": 13656959.378387809,
+      "median": 13635345.371511057,
+      "min": 13423088.219691647,
+      "max": 13914721.374350509,
+      "stddev": 146213.30470481986,
+      "coefficientOfVariation": 0.010706138947458758,
+      "confidenceInterval": {
+        "lower": 13546703.81578905,
+        "upper": 13767214.940986572
+      },
+      "medianConfidenceInterval": {
+        "lower": 13469554.311167,
+        "upper": 13851537.965055
+      },
+      "skewness": 0.15861504016148095
+    },
+    "u8compare same reference (32 B)": {
+      "mean": 140998399.08103287,
+      "median": 143747225.78915775,
+      "min": 128741551.3356936,
+      "max": 144665461.12115732,
+      "stddev": 4784279.259211327,
+      "coefficientOfVariation": 0.03393144383477549,
+      "confidenceInterval": {
+        "lower": 137390709.83981955,
+        "upper": 144606088.32224613
+      },
+      "medianConfidenceInterval": {
+        "lower": 137780940.242943,
+        "upper": 144500953.448447
+      },
+      "skewness": -1.5392610220714047
+    },
+    "u8compare equal copies (32 B)": {
+      "mean": 25825329.680882983,
+      "median": 25882268.242997088,
+      "min": 25367137.604025546,
+      "max": 25971987.854164373,
+      "stddev": 176750.54320423864,
+      "coefficientOfVariation": 0.006844076934865888,
+      "confidenceInterval": {
+        "lower": 25692036.167513236,
+        "upper": 25958623.19425273
+      },
+      "medianConfidenceInterval": {
+        "lower": 25721485.393919,
+        "upper": 25969519.755263
+      },
+      "skewness": -1.5616955591257067
+    },
+    "u8compare first byte differs (32 B)": {
+      "mean": 121950466.91909316,
+      "median": 122041406.84711619,
+      "min": 120403447.8731333,
+      "max": 123102073.77753486,
+      "stddev": 765983.442076612,
+      "coefficientOfVariation": 0.0062811029873694225,
+      "confidenceInterval": {
+        "lower": 121372822.75884186,
+        "upper": 122528111.07934447
+      },
+      "medianConfidenceInterval": {
+        "lower": 121249074.249727,
+        "upper": 122737280.417791
+      },
+      "skewness": -0.42027871376426285
+    },
+    "u8compare last byte differs (32 B)": {
+      "mean": 27078610.578484356,
+      "median": 27209827.466622606,
+      "min": 26675892.948000405,
+      "max": 27308555.508422665,
+      "stddev": 252683.93343795146,
+      "coefficientOfVariation": 0.009331495525059347,
+      "confidenceInterval": {
+        "lower": 26888067.576676827,
+        "upper": 27269153.580291886
+      },
+      "medianConfidenceInterval": {
+        "lower": 26677786.705919,
+        "upper": 27268881.580031
+      },
+      "skewness": -0.823716590004492
+    },
+    "u8equal same reference (32 B)": {
+      "mean": 138337775.2597848,
+      "median": 138921491.12419397,
+      "min": 135715962.77582574,
+      "max": 139300017.41250217,
+      "stddev": 1174945.2655047476,
+      "coefficientOfVariation": 0.00849330750981296,
+      "confidenceInterval": {
+        "lower": 137451814.10647774,
+        "upper": 139223736.41309178
+      },
+      "medianConfidenceInterval": {
+        "lower": 137041132.126207,
+        "upper": 139219217.416191
+      },
+      "skewness": -1.1049206712911943
+    },
+    "u8equal equal copies (32 B)": {
+      "mean": 26953133.855744094,
+      "median": 26953829.80377742,
+      "min": 26831525.07676561,
+      "max": 27014950.229109332,
+      "stddev": 59372.232038709255,
+      "coefficientOfVariation": 0.0022027951315967734,
+      "confidenceInterval": {
+        "lower": 26908355.188649096,
+        "upper": 26997912.522839084
+      },
+      "medianConfidenceInterval": {
+        "lower": 26868241.661951,
+        "upper": 27011317.759999
+      },
+      "skewness": -0.7972450045878323
+    },
+    "u8equal last byte differs (32 B)": {
+      "mean": 26914665.24102496,
+      "median": 27125194.592283256,
+      "min": 25562554.85129205,
+      "max": 27312356.740987703,
+      "stddev": 509708.2076294563,
+      "coefficientOfVariation": 0.01893793599381382,
+      "confidenceInterval": {
+        "lower": 26530308.658162355,
+        "upper": 27299021.823887564
+      },
+      "medianConfidenceInterval": {
+        "lower": 26681410.584575,
+        "upper": 27300154.310655
+      },
+      "skewness": -1.7047041440212067
+    },
+    "toDataView buffer (1024 B)": {
+      "mean": 16389348.707710806,
+      "median": 16408052.275518145,
+      "min": 15668251.719238091,
+      "max": 17104738.987669706,
+      "stddev": 425859.48479826236,
+      "coefficientOfVariation": 0.025983917506002263,
+      "confidenceInterval": {
+        "lower": 16068238.037784074,
+        "upper": 16710459.377637539
+      },
+      "medianConfidenceInterval": {
+        "lower": 16010631.446527,
+        "upper": 16845063.061503
+      },
+      "skewness": 0.06782061694173265
+    },
+    "toDataView typed array (1024 B)": {
+      "mean": 16166204.344353462,
+      "median": 16243936.518635644,
+      "min": 15030340.99785532,
+      "max": 16914989.996474918,
+      "stddev": 521926.42272396066,
+      "coefficientOfVariation": 0.03228503188543817,
+      "confidenceInterval": {
+        "lower": 15772646.706631858,
+        "upper": 16559761.98207507
+      },
+      "medianConfidenceInterval": {
+        "lower": 15618849.898495,
+        "upper": 16650313.138175
+      },
+      "skewness": -0.7220538071697236
+    },
+    "toDataView DataView (1024 B)": {
+      "mean": 130155699.99981448,
+      "median": 130704688.17354484,
+      "min": 124584665.87015538,
+      "max": 132406487.91790798,
+      "stddev": 2582324.910864356,
+      "coefficientOfVariation": 0.01984027523088145,
+      "confidenceInterval": {
+        "lower": 128208501.88355835,
+        "upper": 132102898.11607058
+      },
+      "medianConfidenceInterval": {
+        "lower": 125891933.896703,
+        "upper": 132246338.011135
+      },
+      "skewness": -1.252493503617787
+    },
+    "utf8ToU8 (1024 B)": {
+      "mean": 887309.9569235351,
+      "median": 887092.0819509369,
+      "min": 842566.7347412317,
+      "max": 911809.1754360033,
+      "stddev": 19240.814201702626,
+      "coefficientOfVariation": 0.021684434003664318,
+      "confidenceInterval": {
+        "lower": 872801.4532628333,
+        "upper": 901818.4605842369
+      },
+      "medianConfidenceInterval": {
+        "lower": 871060.471807,
+        "upper": 908876.316671
+      },
+      "skewness": -0.9177045720462963
+    },
+    "u8toUtf8 (1024 B)": {
+      "mean": 861381.5478863807,
+      "median": 871079.9859218862,
+      "min": 820841.6833667335,
+      "max": 874529.0012263904,
+      "stddev": 19302.37444222744,
+      "coefficientOfVariation": 0.022408623088793506,
+      "confidenceInterval": {
+        "lower": 846826.263261382,
+        "upper": 875936.8325113794
+      },
+      "medianConfidenceInterval": {
+        "lower": 826391.134207,
+        "upper": 874126.508031
+      },
+      "skewness": -1.378011427759135
+    },
+    "hexToU8 native (1024 B)": {
+      "mean": 2466970.79030866,
+      "median": 2531780.172207362,
+      "min": 1539752.376541632,
+      "max": 2738268.098909239,
+      "stddev": 324925.03378762584,
+      "coefficientOfVariation": 0.1317101260639459,
+      "confidenceInterval": {
+        "lower": 2221959.5292258277,
+        "upper": 2711982.051391493
+      },
+      "medianConfidenceInterval": {
+        "lower": 2406356.090879,
+        "upper": 2713781.796863
+      },
+      "skewness": -2.194480275535529
+    },
+    "hexToU8 fallback (1024 B)": {
+      "mean": 31561.274394391774,
+      "median": 31597.745571639563,
+      "min": 30971.449767514503,
+      "max": 32335.437726146756,
+      "stddev": 405.63250386154533,
+      "coefficientOfVariation": 0.01285222196013807,
+      "confidenceInterval": {
+        "lower": 31255.41317946017,
+        "upper": 31867.135609323377
+      },
+      "medianConfidenceInterval": {
+        "lower": 31082.020863,
+        "upper": 32107.266047
+      },
+      "skewness": 0.39088498924174425
+    },
+    "u8toHex native (1024 B)": {
+      "mean": 8882087.964410026,
+      "median": 9060895.83730629,
+      "min": 7723405.539129911,
+      "max": 9351598.173515981,
+      "stddev": 501563.35099127155,
+      "coefficientOfVariation": 0.05646908170702708,
+      "confidenceInterval": {
+        "lower": 8503881.17272369,
+        "upper": 9260294.756096357
+      },
+      "medianConfidenceInterval": {
+        "lower": 8322371.551231,
+        "upper": 9319743.487999
+      },
+      "skewness": -1.1265036930762822
+    },
+    "u8toHex fallback (1024 B)": {
+      "mean": 40257.94982942999,
+      "median": 41282.11083491718,
+      "min": 35997.55680644722,
+      "max": 43000.66718222675,
+      "stddev": 2612.513415800938,
+      "coefficientOfVariation": 0.06489434824351384,
+      "confidenceInterval": {
+        "lower": 38287.96593985375,
+        "upper": 42227.93371900625
+      },
+      "medianConfidenceInterval": {
+        "lower": 37269.536767,
+        "upper": 42770.104319
+      },
+      "skewness": -0.336728396241936
+    },
+    "base64toU8 native (1024 B)": {
+      "mean": 1823986.14433224,
+      "median": 1852345.9607157218,
+      "min": 1555639.9544246108,
+      "max": 1926169.7625205738,
+      "stddev": 102449.41282115487,
+      "coefficientOfVariation": 0.056167867908153174,
+      "confidenceInterval": {
+        "lower": 1746733.640838344,
+        "upper": 1901238.6478261356
+      },
+      "medianConfidenceInterval": {
+        "lower": 1764384.309247,
+        "upper": 1906453.774335
+      },
+      "skewness": -1.606026681699148
+    },
+    "base64toU8 fallback (1024 B)": {
+      "mean": 476683.5529293551,
+      "median": 501633.6562731,
+      "min": 290060.99212189816,
+      "max": 510298.9185549969,
+      "stddev": 63569.46888645193,
+      "coefficientOfVariation": 0.13335779784261398,
+      "confidenceInterval": {
+        "lower": 428748.7308181433,
+        "upper": 524618.375040567
+      },
+      "medianConfidenceInterval": {
+        "lower": 462747.074559,
+        "upper": 507600.961535
+      },
+      "skewness": -2.4726158412219275
+    },
+    "u8toBase64 native (1024 B)": {
+      "mean": 6365667.690873504,
+      "median": 6448687.591314424,
+      "min": 6032400.58910162,
+      "max": 6463952.732345644,
+      "stddev": 142292.64753676942,
+      "coefficientOfVariation": 0.022353137871267654,
+      "confidenceInterval": {
+        "lower": 6258374.744685725,
+        "upper": 6472960.63706128
+      },
+      "medianConfidenceInterval": {
+        "lower": 6182672.531455,
+        "upper": 6460570.337279
+      },
+      "skewness": -1.3596395011913651
+    },
+    "u8toBase64 fallback (1024 B)": {
+      "mean": 248845.33249697377,
+      "median": 261499.0651758504,
+      "min": 202368.22202323558,
+      "max": 272316.30815675104,
+      "stddev": 25364.47326923587,
+      "coefficientOfVariation": 0.1019286679590196,
+      "confidenceInterval": {
+        "lower": 229719.17334041974,
+        "upper": 267971.49165352783
+      },
+      "medianConfidenceInterval": {
+        "lower": 207569.813503,
+        "upper": 272211.378175
+      },
+      "skewness": -0.8368532731184766
+    },
+    "base64urltoU8 native (1024 B)": {
+      "mean": 1737080.5132019795,
+      "median": 1729145.6312849708,
+      "min": 1642560.2766687465,
+      "max": 1885819.5211786374,
+      "stddev": 65640.88985594618,
+      "coefficientOfVariation": 0.03778805263030072,
+      "confidenceInterval": {
+        "lower": 1687583.8868173584,
+        "upper": 1786577.1395866005
+      },
+      "medianConfidenceInterval": {
+        "lower": 1684105.330687,
+        "upper": 1806931.329023
+      },
+      "skewness": 0.8776611997387352
+    },
+    "base64urltoU8 fallback (1024 B)": {
+      "mean": 281401.55609389034,
+      "median": 280427.9996533742,
+      "min": 273842.5539027244,
+      "max": 288826.99291330256,
+      "stddev": 5266.714009875628,
+      "coefficientOfVariation": 0.018716008834430097,
+      "confidenceInterval": {
+        "lower": 277430.2462503543,
+        "upper": 285372.8659374264
+      },
+      "medianConfidenceInterval": {
+        "lower": 274705.940479,
+        "upper": 288389.857279
+      },
+      "skewness": 0.14294326330497564
+    },
+    "u8toBase64url native (1024 B)": {
+      "mean": 5397379.753739066,
+      "median": 5460843.662032347,
+      "min": 4761882.617733363,
+      "max": 5751484.2086935025,
+      "stddev": 265325.90683636325,
+      "coefficientOfVariation": 0.04915828030305949,
+      "confidenceInterval": {
+        "lower": 5197311.624222361,
+        "upper": 5597447.883255772
+      },
+      "medianConfidenceInterval": {
+        "lower": 5245665.017855,
+        "upper": 5634124.677119
+      },
+      "skewness": -1.0491142578297057
+    },
+    "u8toBase64url fallback (1024 B)": {
+      "mean": 260365.13497531222,
+      "median": 269540.1832673996,
+      "min": 224555.24793728243,
+      "max": 277397.1693569316,
+      "stddev": 19302.546771336038,
+      "coefficientOfVariation": 0.07413644984827289,
+      "confidenceInterval": {
+        "lower": 245809.92156727944,
+        "upper": 274920.348383345
+      },
+      "medianConfidenceInterval": {
+        "lower": 232320.401407,
+        "upper": 277354.643455
+      },
+      "skewness": -0.8787202951526506
+    },
+    "u8toUBigInt native hex (1024 B)": {
+      "mean": 498496.64880303835,
+      "median": 498686.78147576144,
+      "min": 487357.962996014,
+      "max": 511467.30679996783,
+      "stddev": 6718.446590611669,
+      "coefficientOfVariation": 0.01347741575945118,
+      "confidenceInterval": {
+        "lower": 493430.673669422,
+        "upper": 503562.6239366546
+      },
+      "medianConfidenceInterval": {
+        "lower": 488114.225151,
+        "upper": 503236.788223
+      },
+      "skewness": -0.038692200112221416
+    },
+    "u8toUBigInt DataView (1024 B)": {
+      "mean": 101875.07051505317,
+      "median": 101625.79614736131,
+      "min": 100303.65363894604,
+      "max": 106074.143132761,
+      "stddev": 1560.842652547073,
+      "coefficientOfVariation": 0.015321144266756027,
+      "confidenceInterval": {
+        "lower": 100698.09544844744,
+        "upper": 103052.04558165891
+      },
+      "medianConfidenceInterval": {
+        "lower": 100590.419967,
+        "upper": 102840.139775
+      },
+      "skewness": 1.7743685286660127
+    },
+    "uBigIntToU8 (1024 B)": {
+      "mean": 644183.3546933949,
+      "median": 647061.5932641482,
+      "min": 588703.3349124074,
+      "max": 678520.004744339,
+      "stddev": 27326.588185527104,
+      "coefficientOfVariation": 0.042420512710287975,
+      "confidenceInterval": {
+        "lower": 623577.4620119117,
+        "upper": 664789.247374878
+      },
+      "medianConfidenceInterval": {
+        "lower": 606068.539391,
+        "upper": 669574.496255
+      },
+      "skewness": -0.7527806966167253
+    },
+    "u8concat four chunks (1024 B)": {
+      "mean": 4261661.464241136,
+      "median": 4343614.834082144,
+      "min": 3905922.2019636417,
+      "max": 4519315.217823049,
+      "stddev": 214061.7660756041,
+      "coefficientOfVariation": 0.05022965054163953,
+      "confidenceInterval": {
+        "lower": 4100248.400759209,
+        "upper": 4423074.527723063
+      },
+      "medianConfidenceInterval": {
+        "lower": 3987675.807743,
+        "upper": 4468376.600575
+      },
+      "skewness": -0.43988918032618396
+    },
+    "u8compare same reference (1024 B)": {
+      "mean": 143880647.99132413,
+      "median": 145670857.59915718,
+      "min": 136954970.57522458,
+      "max": 146386093.32113448,
+      "stddev": 3110818.8084162935,
+      "coefficientOfVariation": 0.021620828456401397,
+      "confidenceInterval": {
+        "lower": 141534879.28911498,
+        "upper": 146226416.69353333
+      },
+      "medianConfidenceInterval": {
+        "lower": 139364709.433343,
+        "upper": 146253300.105215
+      },
+      "skewness": -1.213056667740647
+    },
+    "u8compare equal copies (1024 B)": {
+      "mean": 846620.0456103856,
+      "median": 847381.7558696413,
+      "min": 837171.0485976158,
+      "max": 855293.3806640217,
+      "stddev": 5944.190856180105,
+      "coefficientOfVariation": 0.007021084472308397,
+      "confidenceInterval": {
+        "lower": 842138.1525091162,
+        "upper": 851101.938711655
+      },
+      "medianConfidenceInterval": {
+        "lower": 840236.531711,
+        "upper": 852743.946239
+      },
+      "skewness": -0.12334788042893377
+    },
+    "u8compare first byte differs (1024 B)": {
+      "mean": 121127662.47206298,
+      "median": 122125041.13073543,
+      "min": 116833758.41349103,
+      "max": 122693063.67033847,
+      "stddev": 1961408.794268918,
+      "coefficientOfVariation": 0.01619290552000291,
+      "confidenceInterval": {
+        "lower": 119648630.8155078,
+        "upper": 122606694.12861815
+      },
+      "medianConfidenceInterval": {
+        "lower": 118273735.655423,
+        "upper": 122687351.422975
+      },
+      "skewness": -1.1431511360385884
+    },
+    "u8compare last byte differs (1024 B)": {
+      "mean": 903534.6346671435,
+      "median": 904396.8802299665,
+      "min": 876118.2485848636,
+      "max": 926801.6743975563,
+      "stddev": 17782.532187179007,
+      "coefficientOfVariation": 0.01968107420002774,
+      "confidenceInterval": {
+        "lower": 890125.0255612747,
+        "upper": 916944.2437730122
+      },
+      "medianConfidenceInterval": {
+        "lower": 885082.030079,
+        "upper": 923254.390783
+      },
+      "skewness": -0.09217785823387833
+    },
+    "u8equal same reference (1024 B)": {
+      "mean": 136183536.47406438,
+      "median": 136138656.86872983,
+      "min": 132333421.99672607,
+      "max": 139154635.58879805,
+      "stddev": 2555987.42061952,
+      "coefficientOfVariation": 0.018768696178677206,
+      "confidenceInterval": {
+        "lower": 134256268.5067999,
+        "upper": 138110804.44132885
+      },
+      "medianConfidenceInterval": {
+        "lower": 132898099.298303,
+        "upper": 139154792.906751
+      },
+      "skewness": -0.11256954397163274
+    },
+    "u8equal equal copies (1024 B)": {
+      "mean": 900029.3378868116,
+      "median": 893982.2109900407,
+      "min": 874434.9049820588,
+      "max": 932215.8880903957,
+      "stddev": 17448.316374888855,
+      "coefficientOfVariation": 0.01938638624364839,
+      "confidenceInterval": {
+        "lower": 886872.262619781,
+        "upper": 913186.4131538422
+      },
+      "medianConfidenceInterval": {
+        "lower": 889049.841663,
+        "upper": 929608.761343
+      },
+      "skewness": 0.7457256228414331
+    },
+    "u8equal last byte differs (1024 B)": {
+      "mean": 922175.9114330404,
+      "median": 923371.4814880884,
+      "min": 905026.9652077232,
+      "max": 929922.5276456706,
+      "stddev": 7726.955770910677,
+      "coefficientOfVariation": 0.00837904750613488,
+      "confidenceInterval": {
+        "lower": 916349.819901783,
+        "upper": 928002.0029642975
+      },
+      "medianConfidenceInterval": {
+        "lower": 911204.155391,
+        "upper": 929713.618943
+      },
+      "skewness": -1.0945845652506347
+    },
+    "toDataView buffer (16384 B)": {
+      "mean": 16664075.908870647,
+      "median": 16704383.116441432,
+      "min": 16319981.303829418,
+      "max": 16823333.964208357,
+      "stddev": 151474.00670881462,
+      "coefficientOfVariation": 0.009089853379039262,
+      "confidenceInterval": {
+        "lower": 16549854.733714404,
+        "upper": 16778297.084026888
+      },
+      "medianConfidenceInterval": {
+        "lower": 16510189.830143,
+        "upper": 16819226.148863
+      },
+      "skewness": -1.0037607733249725
+    },
+    "toDataView typed array (16384 B)": {
+      "mean": 16041556.76985259,
+      "median": 16125138.009977465,
+      "min": 15224563.066458415,
+      "max": 16620500.456565147,
+      "stddev": 458276.15281141584,
+      "coefficientOfVariation": 0.02856805978286776,
+      "confidenceInterval": {
+        "lower": 15695994.503779886,
+        "upper": 16387119.035925297
+      },
+      "medianConfidenceInterval": {
+        "lower": 15384975.507455,
+        "upper": 16553139.503103
+      },
+      "skewness": -0.4813772290565077
+    },
+    "toDataView DataView (16384 B)": {
+      "mean": 131484797.60562348,
+      "median": 132526718.14794219,
+      "min": 125951088.15442611,
+      "max": 134401014.99646527,
+      "stddev": 2942116.5607510447,
+      "coefficientOfVariation": 0.02237609681368375,
+      "confidenceInterval": {
+        "lower": 129266298.55817384,
+        "upper": 133703296.65307313
+      },
+      "medianConfidenceInterval": {
+        "lower": 126309082.595327,
+        "upper": 133988484.120575
+      },
+      "skewness": -0.9415285834081365
+    },
+    "utf8ToU8 (16384 B)": {
+      "mean": 65044.88533519674,
+      "median": 64420.24617178107,
+      "min": 62568.74007087866,
+      "max": 68801.81636795211,
+      "stddev": 2195.2172042459165,
+      "coefficientOfVariation": 0.033749267032039065,
+      "confidenceInterval": {
+        "lower": 63389.54571421299,
+        "upper": 66700.22495618046
+      },
+      "medianConfidenceInterval": {
+        "lower": 62701.699071,
+        "upper": 68172.906495
+      },
+      "skewness": 0.5621406085689664
+    },
+    "u8toUtf8 (16384 B)": {
+      "mean": 55510.79086701252,
+      "median": 56221.901373508554,
+      "min": 53250.130005200204,
+      "max": 56783.75061996321,
+      "stddev": 1238.3972901696739,
+      "coefficientOfVariation": 0.022309127123346314,
+      "confidenceInterval": {
+        "lower": 54576.98478115774,
+        "upper": 56444.59695286731
+      },
+      "medianConfidenceInterval": {
+        "lower": 53719.597055,
+        "upper": 56582.995967
+      },
+      "skewness": -0.7066332233699684
+    },
+    "hexToU8 native (16384 B)": {
+      "mean": 233727.20190451192,
+      "median": 231330.81466531294,
+      "min": 226682.67613066838,
+      "max": 253548.69125296632,
+      "stddev": 7452.826101402909,
+      "coefficientOfVariation": 0.0318868580151305,
+      "confidenceInterval": {
+        "lower": 228107.42678251935,
+        "upper": 239346.97702650455
+      },
+      "medianConfidenceInterval": {
+        "lower": 228401.872895,
+        "upper": 239925.723135
+      },
+      "skewness": 1.7762615084133915
+    },
+    "hexToU8 fallback (16384 B)": {
+      "mean": 1980.472452561477,
+      "median": 1974.5379808529356,
+      "min": 1946.8790995684162,
+      "max": 2017.1801340914192,
+      "stddev": 21.100631592512645,
+      "coefficientOfVariation": 0.01065434238442539,
+      "confidenceInterval": {
+        "lower": 1964.5623195617618,
+        "upper": 1996.3825855611917
+      },
+      "medianConfidenceInterval": {
+        "lower": 1957.593087,
+        "upper": 2003.435519
+      },
+      "skewness": 0.18029074638858222
+    },
+    "u8toHex native (16384 B)": {
+      "mean": 719760.966744508,
+      "median": 736340.4351669813,
+      "min": 590542.0991926182,
+      "max": 745990.3021260725,
+      "stddev": 44017.26984273589,
+      "coefficientOfVariation": 0.06115540002374233,
+      "confidenceInterval": {
+        "lower": 686570.093862836,
+        "upper": 752951.8396261802
+      },
+      "medianConfidenceInterval": {
+        "lower": 716085.133311,
+        "upper": 741318.066175
+      },
+      "skewness": -2.465483335910011
+    },
+    "u8toHex fallback (16384 B)": {
+      "mean": 969.660958643859,
+      "median": 838.817244329929,
+      "min": 676.2265804508771,
+      "max": 1937.3343181853063,
+      "stddev": 360.79055805419944,
+      "coefficientOfVariation": 0.37207908067041406,
+      "confidenceInterval": {
+        "lower": 697.6050750687282,
+        "upper": 1241.7168422189893
+      },
+      "medianConfidenceInterval": {
+        "lower": 726.552575,
+        "upper": 1204.576255
+      },
+      "skewness": 1.8007586614813154
+    },
+    "base64toU8 native (16384 B)": {
+      "mean": 367308.9949029763,
+      "median": 368214.19209919445,
+      "min": 362093.35219236213,
+      "max": 370745.83635047066,
+      "stddev": 2732.8116983821583,
+      "coefficientOfVariation": 0.007440089233600237,
+      "confidenceInterval": {
+        "lower": 365248.2545512786,
+        "upper": 369369.73525467404
+      },
+      "medianConfidenceInterval": {
+        "lower": 364239.650815,
+        "upper": 370568.855551
+      },
+      "skewness": -0.4747360981476092
+    },
+    "base64toU8 fallback (16384 B)": {
+      "mean": 36182.72406664195,
+      "median": 36280.40091147421,
+      "min": 35140.70006863418,
+      "max": 36756.070063961306,
+      "stddev": 491.22698726381236,
+      "coefficientOfVariation": 0.013576285366437922,
+      "confidenceInterval": {
+        "lower": 35812.32640489446,
+        "upper": 36553.12172838943
+      },
+      "medianConfidenceInterval": {
+        "lower": 35739.402239,
+        "upper": 36663.197695
+      },
+      "skewness": -0.6986129666566071
+    },
+    "u8toBase64 native (16384 B)": {
+      "mean": 819219.0258537366,
+      "median": 823649.3069702722,
+      "min": 778901.505470566,
+      "max": 861465.5682980671,
+      "stddev": 24912.9698802317,
+      "coefficientOfVariation": 0.030410633901317208,
+      "confidenceInterval": {
+        "lower": 800433.1308972252,
+        "upper": 838004.9208102477
+      },
+      "medianConfidenceInterval": {
+        "lower": 786088.067071,
+        "upper": 842107.191295
+      },
+      "skewness": -0.10568910384330915
+    },
+    "u8toBase64 fallback (16384 B)": {
+      "mean": 8698.83539335748,
+      "median": 5241.109039961646,
+      "min": 3459.2803248350706,
+      "max": 17181.208053691276,
+      "stddev": 5580.648831367378,
+      "coefficientOfVariation": 0.6415397669932712,
+      "confidenceInterval": {
+        "lower": 4490.7320350084265,
+        "upper": 12906.938751706533
+      },
+      "medianConfidenceInterval": {
+        "lower": 3784.540159,
+        "upper": 16993.222655
+      },
+      "skewness": 0.6305134703574551
+    },
+    "base64urltoU8 native (16384 B)": {
+      "mean": 238102.62008609943,
+      "median": 241531.33559943928,
+      "min": 186815.49634542185,
+      "max": 266899.09129200014,
+      "stddev": 20930.851882301868,
+      "coefficientOfVariation": 0.08790685240982707,
+      "confidenceInterval": {
+        "lower": 222319.74202338833,
+        "upper": 253885.49814881053
+      },
+      "medianConfidenceInterval": {
+        "lower": 226282.700799,
+        "upper": 260383.440895
+      },
+      "skewness": -1.095346629385259
+    },
+    "base64urltoU8 fallback (16384 B)": {
+      "mean": 19468.778912013768,
+      "median": 19473.65999704795,
+      "min": 18552.29486089837,
+      "max": 20229.42698883715,
+      "stddev": 595.3706609388698,
+      "coefficientOfVariation": 0.030580791103004375,
+      "confidenceInterval": {
+        "lower": 19019.825840509762,
+        "upper": 19917.731983517766
+      },
+      "medianConfidenceInterval": {
+        "lower": 18711.445503,
+        "upper": 20214.054911
+      },
+      "skewness": -0.11302475414633395
+    },
+    "u8toBase64url native (16384 B)": {
+      "mean": 857329.6681932202,
+      "median": 858345.7463252859,
+      "min": 817463.0545017946,
+      "max": 889395.3501299352,
+      "stddev": 16751.57433042765,
+      "coefficientOfVariation": 0.019539244880829525,
+      "confidenceInterval": {
+        "lower": 844698.0446095528,
+        "upper": 869961.2917768877
+      },
+      "medianConfidenceInterval": {
+        "lower": 851917.668351,
+        "upper": 865838.563327
+      },
+      "skewness": -0.6322760831945418
+    },
+    "u8toBase64url fallback (16384 B)": {
+      "mean": 9029.984707158826,
+      "median": 5280.274232168938,
+      "min": 3840.691478093716,
+      "max": 17499.889258513285,
+      "stddev": 5313.283226739052,
+      "coefficientOfVariation": 0.5884044546085185,
+      "confidenceInterval": {
+        "lower": 5023.498030837891,
+        "upper": 13036.471383479762
+      },
+      "medianConfidenceInterval": {
+        "lower": 4097.900543,
+        "upper": 16990.404607
+      },
+      "skewness": 0.5383879311063435
+    },
+    "u8toUBigInt native hex (16384 B)": {
+      "mean": 34769.6047506329,
+      "median": 35235.172446963,
+      "min": 33369.53580368702,
+      "max": 35685.25162005467,
+      "stddev": 831.3274236643152,
+      "coefficientOfVariation": 0.023909602356040095,
+      "confidenceInterval": {
+        "lower": 34142.757268724985,
+        "upper": 35396.45223254081
+      },
+      "medianConfidenceInterval": {
+        "lower": 33657.716735,
+        "upper": 35591.815167
+      },
+      "skewness": -0.5161496421327241
+    },
+    "u8toUBigInt DataView (16384 B)": {
+      "mean": 522.1738900293864,
+      "median": 524.5957723336212,
+      "min": 506.90860992194405,
+      "max": 529.6898791558889,
+      "stddev": 7.228094360583997,
+      "coefficientOfVariation": 0.013842312874313232,
+      "confidenceInterval": {
+        "lower": 516.7234075621134,
+        "upper": 527.6243724966591
+      },
+      "medianConfidenceInterval": {
+        "lower": 513.017855,
+        "upper": 529.094655
+      },
+      "skewness": -0.890470602624857
+    },
+    "uBigIntToU8 (16384 B)": {
+      "mean": 44238.970375446384,
+      "median": 44009.06776000111,
+      "min": 42236.08387030355,
+      "max": 47110.78395288922,
+      "stddev": 1900.0188766411545,
+      "coefficientOfVariation": 0.04294898503550407,
+      "confidenceInterval": {
+        "lower": 42806.25099778733,
+        "upper": 45671.68975310543
+      },
+      "medianConfidenceInterval": {
+        "lower": 42333.896703,
+        "upper": 46886.551551
+      },
+      "skewness": 0.4548216672557348
+    },
+    "u8concat four chunks (16384 B)": {
+      "mean": 520028.1559356243,
+      "median": 463530.90190845536,
+      "min": 334859.3852190974,
+      "max": 983979.5824236646,
+      "stddev": 168681.4971142316,
+      "coefficientOfVariation": 0.32436993110640944,
+      "confidenceInterval": {
+        "lower": 392833.0646349328,
+        "upper": 647223.2472363159
+      },
+      "medianConfidenceInterval": {
+        "lower": 430977.318911,
+        "upper": 603304.493055
+      },
+      "skewness": 1.9182347341191852
+    },
+    "u8compare same reference (16384 B)": {
+      "mean": 143631877.81662196,
+      "median": 144896878.06210837,
+      "min": 134468787.77732506,
+      "max": 145825738.24279985,
+      "stddev": 3289341.6379634254,
+      "coefficientOfVariation": 0.022901194971237524,
+      "confidenceInterval": {
+        "lower": 141151566.40506488,
+        "upper": 146112189.22817898
+      },
+      "medianConfidenceInterval": {
+        "lower": 141151952.699391,
+        "upper": 145366389.358591
+      },
+      "skewness": -2.1207054444005458
+    },
+    "u8compare equal copies (16384 B)": {
+      "mean": 54743.99133684952,
+      "median": 55032.058964540454,
+      "min": 52901.699549756944,
+      "max": 55176.40932619259,
+      "stddev": 724.0529333497644,
+      "coefficientOfVariation": 0.013226162646682773,
+      "confidenceInterval": {
+        "lower": 54197.995377012914,
+        "upper": 55289.98729668614
+      },
+      "medianConfidenceInterval": {
+        "lower": 53821.308927,
+        "upper": 55172.661247
+      },
+      "skewness": -1.756218262953752
+    },
+    "u8compare first byte differs (16384 B)": {
+      "mean": 120964289.76060383,
+      "median": 121793411.80924931,
+      "min": 115751860.42177664,
+      "max": 121852251.70775932,
+      "stddev": 1795869.686667803,
+      "coefficientOfVariation": 0.01484627975927396,
+      "confidenceInterval": {
+        "lower": 119610101.43801123,
+        "upper": 122318478.08319646
+      },
+      "medianConfidenceInterval": {
+        "lower": 120482422.587391,
+        "upper": 121840169.123839
+      },
+      "skewness": -2.376882621016634
+    },
+    "u8compare last byte differs (16384 B)": {
+      "mean": 57225.37558775083,
+      "median": 58098.480629676385,
+      "min": 53309.25531968061,
+      "max": 59206.74068742727,
+      "stddev": 2122.349957187321,
+      "coefficientOfVariation": 0.037087567104437016,
+      "confidenceInterval": {
+        "lower": 55625.02054244553,
+        "upper": 58825.73063305613
+      },
+      "medianConfidenceInterval": {
+        "lower": 54555.312127,
+        "upper": 59190.804479
+      },
+      "skewness": -0.5472952589512347
+    },
+    "u8equal same reference (16384 B)": {
+      "mean": 133080547.83506489,
+      "median": 134812585.4248767,
+      "min": 117044623.26261887,
+      "max": 139559160.5237376,
+      "stddev": 6630655.990358686,
+      "coefficientOfVariation": 0.04982438153603392,
+      "confidenceInterval": {
+        "lower": 128080696.21413511,
+        "upper": 138080399.45599467
+      },
+      "medianConfidenceInterval": {
+        "lower": 125925219.893247,
+        "upper": 139211164.352511
+      },
+      "skewness": -1.2865273160373702
+    },
+    "u8equal equal copies (16384 B)": {
+      "mean": 57213.62235849038,
+      "median": 57246.009877527074,
+      "min": 55670.327280634985,
+      "max": 58906.96289505633,
+      "stddev": 1281.6197259083465,
+      "coefficientOfVariation": 0.02240060449027236,
+      "confidenceInterval": {
+        "lower": 56247.21483810838,
+        "upper": 58180.029878872374
+      },
+      "medianConfidenceInterval": {
+        "lower": 55751.213055,
+        "upper": 58895.892479
+      },
+      "skewness": 0.11198743438918371
+    },
+    "u8equal last byte differs (16384 B)": {
+      "mean": 56683.28097981395,
+      "median": 57246.871497534834,
+      "min": 52812.557505860954,
+      "max": 59202.140157366695,
+      "stddev": 1957.707276987532,
+      "coefficientOfVariation": 0.034537649252955396,
+      "confidenceInterval": {
+        "lower": 55207.017936473865,
+        "upper": 58159.54402315405
+      },
+      "medianConfidenceInterval": {
+        "lower": 54256.467967,
+        "upper": 58474.364927
+      },
+      "skewness": -0.6679309240959734
+    }
+  }
+}

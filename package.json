@@ -22,9 +22,9 @@
     "url": "https://github.com/cto-af/utils/issues"
   },
   "scripts": {
+    "clean": "rimraf .build coverage docs lib",
     "prebenchmark": "npm run ts",
-    "benchmark": "node --experimental-bench --bench --bench-reporter=./benchmarks/reporter.js --bench-warmup=4 --bench-samples=10 benchmarks/*.bench.js",
-    "clean": "rm -rf coverage docs lib",
+    "benchmark": "node --experimental-bench --bench --bench-reporter=./benchmarks/reporter.ts --bench-warmup=4 --bench-samples=10 benchmarks/*.bench.ts",
     "lint": "eslint .",
     "pretest": "npm run ts -- --inlineSourceMap",
     "test": "c8 npm run test:nobuild",
@@ -34,7 +34,7 @@
     "test:all": "c8 nve 22,24,26 npm run test:nobuild",
     "posttest:all": "npm run posttest",
     "docs": "typedoc",
-    "ts": "tsc",
+    "ts": "tsc -b",
     "build": "npm run test && npm run lint && npm run docs && npm run benchmark"
   },
   "devDependencies": {
@@ -45,6 +45,7 @@
     "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-jsdoc": "^65.9.0",
+    "rimraf": "^6.1.6",
     "superc8": "^12.7.0",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

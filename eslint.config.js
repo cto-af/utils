@@ -26,7 +26,7 @@ export default [
   ...jts,
   ...markdown,
   {
-    files: ['benchmarks/**/*.js'],
+    files: ['benchmarks/**/*.ts'],
     settings: {n: {version: '>=26.9.0'}},
   },
 ];

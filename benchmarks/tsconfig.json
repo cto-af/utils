@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "tsBuildInfoFile": "../.build/benchmarks.tsbuildinfo",
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "references": [
+    {"path": "../src"}
+  ]
+}

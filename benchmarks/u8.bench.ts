@@ -1,8 +1,8 @@
 import * as impl from '../lib/u8Impl.js';
 import * as u8 from '../lib/u8.js';
-import {measure} from './measure.js';
+import {measure} from './measure.ts';
 
-const url = {alphabet: 'base64url', omitPadding: true};
+const url = {alphabet: 'base64url', omitPadding: true} as const;
 
 for (const size of [32, 1024, 16384]) {
   const bytes = Uint8Array.from({length: size}, (_, i) => (i * 73) + 255);
@@ -23,7 +23,7 @@ for (const size of [32, 1024, 16384]) {
   different[size - 1] = 0;
 
   // Bound the work for slower conversions on large inputs.
-  const run = (name, fn, count = 1048576 / size) => measure(`${name} (${size} B)`, fn, count);
+  const run = (name: string, fn: () => unknown, count = 1048576 / size): void => measure(`${name} (${size} B)`, fn, count);
 
   const view = new DataView(bytes.buffer);
   run('toDataView buffer', () => u8.toDataView(bytes.buffer), 100000);

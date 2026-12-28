@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ESNext"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "rewriteRelativeImportExtensions": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "strictBuiltinIteratorReturn": true,
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "rootDir": "${configDir}",
+    "incremental": true
+  },
+  "include": ["${configDir}/**/*.ts"]
+}

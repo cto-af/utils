@@ -1,6 +1,37 @@
+import {asError, errCode, isCI} from '../lib/index.js';
 import {readFile, rename, writeFile} from 'node:fs/promises';
 import {inspect} from 'node:util';
-import {isCI} from '../lib/index.js';
+
+interface Interval {
+  lower: number;
+  upper: number;
+}
+
+interface Summary {
+  mean: number;
+  median: number;
+  confidenceInterval: Interval;
+  medianConfidenceInterval: Interval;
+}
+
+interface EventData {
+  name?: string;
+  error?: unknown;
+}
+
+type BenchEvent = {
+  type: 'bench:complete';
+  data: EventData & {name: string; summary?: Summary};
+} | {
+  type: 'bench:summary';
+  data: {
+    success: boolean;
+    counts: {completed: number; failed: number; skipped: number};
+  };
+} | {
+  type: 'bench:plan' | 'bench:start' | 'bench:sample' | 'bench:diagnostic' | 'bench:fail';
+  data: EventData;
+};
 
 const rates = new Intl.NumberFormat('en-US', {
   notation: 'compact',
@@ -9,10 +40,10 @@ const rates = new Intl.NumberFormat('en-US', {
 
 /**
  * Format a table with right-aligned numeric columns.
- * @param {string[][]} rows Header followed by results.
- * @returns {string} Terminal output.
+ * @param rows Header followed by results.
+ * @returns Terminal output.
  */
-function table(rows) {
+function table(rows: string[][]): string {
   const widths = rows[0].map((_, i) => {
     const lengths = rows.map(row => row[i].length);
     return Math.max(...lengths);
@@ -26,15 +57,15 @@ const resultsFile = new URL('./results.json', import.meta.url);
 
 /**
  * Compare matching benchmarks before replacing the local snapshot.
- * @param {Map} results Summaries keyed by full benchmark name and size.
- * @returns {Promise<string>} Changes in median operations per second.
+ * @param results Summaries keyed by full benchmark name and size.
+ * @returns Changes in median operations per second.
  */
-async function compareAndSave(results) {
-  let previous = null;
+async function compareAndSave(results: Map<string, Summary>): Promise<string> {
+  let previous: {results: {[name: string]: Summary}} | null = null;
   try {
     previous = JSON.parse(await readFile(resultsFile, 'utf8'));
   } catch (error) {
-    if (error.code !== 'ENOENT') {
+    if (!errCode(error, 'ENOENT')) {
       throw error;
     }
   }
@@ -77,14 +108,16 @@ async function compareAndSave(results) {
 
 /**
  * Group byte operations by input size and keep implementations adjacent.
- * @param {AsyncIterable} source Node benchmark events.
- * @yields {string} Formatted results and diagnostics.
+ * @param source Node benchmark events.
+ * @yields Formatted results and diagnostics.
  */
-export default async function *report(source) {
-  const results = new Map();
+export default async function *report(
+  source: AsyncIterable<BenchEvent>
+): AsyncGenerator<string> {
+  const results = new Map<string, Summary>();
   const general = [['Utility', 'Mean', 'Median', '95% CI']];
-  const bytes = new Map();
-  const sizes = new Set();
+  const bytes = new Map<string, Map<number, string>>();
+  const sizes = new Set<number>();
   for await (const {type, data} of source) {
     if (type === 'bench:complete' && data.summary) {
       results.set(data.name, data.summary);
@@ -92,13 +125,13 @@ export default async function *report(source) {
       const margin = 100 * (confidenceInterval.upper - mean) / mean;
       const ci = `±${margin.toFixed(1)}%`;
       const match = /^(?<name>.*) \((?<size>\d+) B\)$/u.exec(data.name);
-      if (match) {
-        const {name, size} = match.groups;
+      if (match?.groups) {
+        const {name} = match.groups;
+        const size = Number(match.groups.size);
         sizes.add(size);
-        if (!bytes.has(name)) {
-          bytes.set(name, new Map());
-        }
-        bytes.get(name).set(size, `${rates.format(mean)} ${ci.padStart(6)}`);
+        const row = bytes.get(name) ?? new Map<number, string>();
+        bytes.set(name, row);
+        row.set(size, `${rates.format(mean)} ${ci.padStart(6)}`);
       } else {
         general.push([data.name, rates.format(mean), rates.format(median), ci]);
       }
@@ -123,7 +156,7 @@ export default async function *report(source) {
         try {
           yield await compareAndSave(results);
         } catch (error) {
-          yield `Could not update benchmarks/results.json: ${error.message}\n`;
+          yield `Could not update benchmarks/results.json: ${asError(error).message}\n`;
         }
       }
     } else if (data.error || type === 'bench:diagnostic') {

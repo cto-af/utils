@@ -32,7 +32,7 @@ test('asError preserves cross-realm errors', {
 test('asError falls back to instanceof', t => {
   if (typeof Error.isError === 'function') {
     t.mock.method(Error, 'isError');
-    delete Error.isError;
+    Reflect.deleteProperty(Error, 'isError');
   }
   const error = new Error('local');
   assert.equal(asError(error), error);
@@ -55,6 +55,17 @@ test('asError handles values that cannot be converted to strings', () => {
   assert.equal(error.cause, value);
 });
 
+test('hasOwn preserves known types and narrows new keys to unknown', () => {
+  const obj = {name: 'test'};
+  Object.assign(obj, {extra: 42});
+  assert(hasOwn(obj, 'name'));
+  assert.equal(obj.name satisfies string, 'test');
+  assert(hasOwn(obj, 'extra'));
+  // @ts-expect-error An unknown property requires a value check.
+  assert.equal(obj.extra satisfies number, 42);
+  assert.equal(typeof obj.extra, 'number');
+});
+
 test('hasOwn works with null prototypes and undefined values', () => {
   const obj = Object.create(null);
   obj.key = undefined;
@@ -73,14 +84,13 @@ test('hasOwn ignores inherited properties and shadowed methods', () => {
 });
 
 test('isErrno', () => {
-  const e = new Error('test');
-  e.errno = -2;
-  e.code = 'ENOENT';
+  const e = Object.assign(new Error('test'), {errno: -2, code: 'ENOENT'});
   assert(isErrno(e));
 
-  assert.equal(errCode(null), false);
+  assert.equal(errCode(null, 'ENOENT'), false);
   assert(errCode(e, -2));
   assert(errCode(e, 'ENOENT'));
+  // @ts-expect-error Invalid error code.
   assert.throws(() => errCode(e, null));
 });
 
@@ -97,12 +107,12 @@ test('isCI', () => {
   process.env = {};
   assert.equal(isCI(), false);
   process.env = env;
-  delete globalThis.process;
+  Reflect.deleteProperty(globalThis, 'process');
   assert.equal(isCI(), false);
   globalThis.process = p;
 });
 
-async function checkResolvers() {
+async function checkResolvers(): Promise<void> {
   const p = promiseWithResolvers();
   const r = promiseWithResolvers();
   p.resolve(-1);
@@ -116,7 +126,7 @@ test('promiseWithResolvers', checkResolvers);
 
 test('promiseWithResolvers fallback', t => {
   t.mock.method(Promise, 'withResolvers');
-  delete Promise.withResolvers;
+  Reflect.deleteProperty(Promise, 'withResolvers');
   return checkResolvers();
 });
 
@@ -141,6 +151,7 @@ test('assertDisjoint', () => {
   assert.doesNotThrow(
     () => assertDisjoint(new Set(['a', 'c']), {b: 1, d: 2})
   );
+  // @ts-expect-error Invalid set.
   assert.throws(() => assertDisjoint(null));
 });
 
@@ -159,21 +170,30 @@ test('select', () => {
 
   const defaults = {one: 2, two: 3, four: 5};
   const [optOne, others] = select(opts, defaults);
+  assert.equal(optOne.four satisfies number, 5);
+  assert.equal(others.three satisfies number, 3);
+  // @ts-expect-error Selected properties are absent from the leftovers.
+  assert.equal(others.one, undefined);
   assert.deepEqual(
     optOne,
     Object.assign(Object.create(null), {one: 1, two: 2, four: 5})
   );
   assert.deepEqual(others, Object.assign(Object.create(null), {three: 3}));
 
+  // @ts-expect-error Missing selector and null options.
   assert.deepEqual(select(null), [{__proto__: null}]);
+  // @ts-expect-error Exercise a call without selectors.
   assert.deepEqual(select({}), [{__proto__: null}]);
+  // @ts-expect-error Exercise a call without selectors.
   assert.deepEqual(select({a: 1}), [{a: 1, __proto__: null}]);
   assert.deepEqual(select({a: 1}, new Set(['a'])), [{a: 1, __proto__: null}, {__proto__: null}]);
   assert.deepEqual(
     select({a: 1, b: 1}, {b: 2, c: 3}),
     [{b: 1, c: 3, __proto__: null}, {a: 1, __proto__: null}]
   );
+  // @ts-expect-error Invalid selector.
   assert.throws(() => select({a: 1}, null), /Invalid set/);
+  // @ts-expect-error Invalid selector.
   assert.throws(() => select({a: 1}, 'foo'));
 });
 

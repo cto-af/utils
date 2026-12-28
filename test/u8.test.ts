@@ -74,7 +74,7 @@ test('u8', async () => {
 for (const [name, encode, decode] of [
   ['Base64', u8toBase64, base64toU8],
   ['Base64 fallback', impl.u8toBase64, impl.base64toU8],
-]) {
+] as const) {
   test(name, () => {
     const bytes = new Uint8Array([0, 1, 2, 0xff]);
     for (const [len, encoded] of ['', 'AA==', 'AAE=', 'AAEC', 'AAEC/w=='].entries()) {
@@ -90,7 +90,7 @@ for (const [name, encode, decode] of [
 for (const [name, encode, decode] of [
   ['Base64url', u8toBase64url, base64urltoU8],
   ['Base64url fallback', impl.u8toBase64url, impl.base64urltoU8],
-]) {
+] as const) {
   test(name, () => {
     const bytes = new Uint8Array([0xfb, 0xff, 0xff]);
     for (const [len, encoded] of ['', '-w', '-_8', '-___'].entries()) {
@@ -140,7 +140,9 @@ test('u8concat preserves view boundaries and order across empty arrays', () => {
 });
 
 test('u8concat rejects non-Uint8Array inputs', () => {
+  // @ts-expect-error Exercise invalid input from JavaScript.
   assert.throws(() => u8concat([Uint8Array.of(1), [2]]), TypeError);
+  // @ts-expect-error Exercise invalid input from JavaScript.
   assert.throws(() => u8concat([new Uint16Array(2)]), TypeError);
 });
 
@@ -148,7 +150,7 @@ for (const [name, convert] of [
   ['u8toUBigInt', u8toUBigInt],
   ['u8toUBigIntDV', impl.u8toUBigIntDV],
   ['u8toUBigIntHex', impl.u8toUBigIntHex],
-]) {
+] as const) {
   const skip = convert === impl.u8toUBigIntHex && typeof Uint8Array.prototype.toHex !== 'function';
   test(name, {skip}, () => {
     assert.equal(convert(new Uint8Array()), 0n);
