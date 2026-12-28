@@ -17,6 +17,7 @@ import test from 'node:test';
 test('u8equal compares only the bytes within each view', () => {
   const bytes = Uint8Array.of(0, 255, 0, 255);
   assert.equal(u8equal(new Uint8Array(), new Uint8Array()), true);
+  assert.equal(u8equal(bytes, bytes), true);
   assert.equal(u8equal(bytes, bytes.slice()), true);
   assert.equal(u8equal(bytes.subarray(0, 2), bytes.subarray(2)), true);
   assert.equal(u8equal(bytes.subarray(0, 2), bytes.subarray(1, 3)), false);
@@ -62,17 +63,36 @@ for (const [name, encode, decode] of [
   });
 }
 
-test('Base64url', () => {
-  const bytes = new Uint8Array([0xfb, 0xff, 0xff]);
-  for (const [len, encoded] of ['', '-w', '-_8', '-___'].entries()) {
-    const view = bytes.subarray(0, len);
-    assert.equal(u8toBase64url(view), encoded);
-    assert.deepEqual(base64urltoU8(encoded), view);
-  }
-  assert.deepEqual(base64urltoU8('-_8='), bytes.subarray(0, 2));
-  assert.throws(() => base64urltoU8('!'), SyntaxError);
-});
+for (const [name, encode, decode] of [
+  ['Base64url', u8toBase64url, base64urltoU8],
+  ['Base64url fallback', impl.u8toBase64url, impl.base64urltoU8],
+]) {
+  test(name, () => {
+    const bytes = new Uint8Array([0xfb, 0xff, 0xff]);
+    for (const [len, encoded] of ['', '-w', '-_8', '-___'].entries()) {
+      const view = bytes.subarray(0, len);
+      assert.equal(encode(view), encoded);
+      assert.deepEqual(decode(encoded), view);
+    }
+    assert.deepEqual(decode('-_8='), bytes.subarray(0, 2));
+    assert.throws(() => decode('!'), SyntaxError);
+    assert.deepEqual(decode('+_//'), bytes);
+    assert.deepEqual(decode('-/ _/'), bytes);
+  });
+}
 
+test('fallback encoders handle all byte values and partial groups', () => {
+  const bytes = Uint8Array.from({length: 259}, (_, i) => i);
+  for (const start of [1, 2, 3]) {
+    const view = bytes.subarray(start);
+    const expected = btoa(String.fromCharCode(...view));
+    assert.equal(impl.u8toBase64(view), expected);
+    const url = expected.replaceAll('+', '-').replaceAll('/', '_')
+      .replaceAll('=', '');
+    assert.equal(impl.u8toBase64url(view), url);
+    assert.deepEqual(impl.base64urltoU8(url), view);
+  }
+});
 test('u8concat returns an empty Uint8Array for no inputs', () => {
   assert.deepEqual(u8concat([]), new Uint8Array());
 });

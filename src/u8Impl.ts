@@ -50,20 +50,103 @@ export function base64toU8(str: string): Uint8Array<ArrayBuffer> {
   } catch (cause) {
     throw new SyntaxError('Invalid Base64 string', {cause});
   }
-  return Uint8Array.from(binary, c => c.charCodeAt(0));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
 }
 
 /**
- * Encode bytes as Base64.
- * @param u8 Bytes.
+ * Create a fallback encoder with a table of two-character outputs.
+ * @param url Use unpadded Base64url.
+ * @returns Byte encoder.
+ */
+function makeEncoder(url: boolean): (bytes: Uint8Array) => string {
+  const alphabet = `ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789${
+    url ? '-_' : '+/'}`;
+  // Each 24-bit group maps to two 12-bit table entries.
+  const pairs = Array.from({length: 4096}, (_, i) => {
+    const high = i >> 6;
+    return alphabet[high] + alphabet[i & 63];
+  });
+
+  return bytes => {
+    let result = '';
+    let i = 0;
+    for (; i + 2 < bytes.length; i += 3) {
+      const group = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+      result += pairs[group >> 12] + pairs[group & 4095];
+    }
+    if (i < bytes.length) {
+      const tail = (bytes[i] << 8) | (bytes[i + 1] ?? 0);
+      result += pairs[tail >> 4];
+      if (i + 1 < bytes.length) {
+        result += alphabet[(tail & 15) << 2];
+        if (!url) {
+          result += '=';
+        }
+      } else if (!url) {
+        result += '==';
+      }
+    }
+    return result;
+  };
+}
+
+let encodeBase64: ReturnType<typeof makeEncoder> | undefined;
+let encodeBase64url: ReturnType<typeof makeEncoder> | undefined;
+
+/**
+ * Encode bytes as padded Base64.
+ * @param bytes Bytes.
  * @returns Base64 string.
  */
-export function u8toBase64(u8: Uint8Array): string {
-  let binary = '';
-  for (const byte of u8) {
-    binary += String.fromCharCode(byte);
+export function u8toBase64(bytes: Uint8Array): string {
+  encodeBase64 ??= makeEncoder(false);
+  return encodeBase64(bytes);
+}
+
+/**
+ * Encode bytes as unpadded Base64url.
+ * @param bytes Bytes.
+ * @returns Base64url string.
+ */
+export function u8toBase64url(bytes: Uint8Array): string {
+  encodeBase64url ??= makeEncoder(true);
+  return encodeBase64url(bytes);
+}
+
+/**
+ * Decode Base64url using the standard Base64 fallback.
+ * @param str Base64url string.
+ * @returns Bytes.
+ */
+export function base64urltoU8(str: string): Uint8Array<ArrayBuffer> {
+  return base64toU8(str.replaceAll('-', '+').replaceAll('_', '/'));
+}
+
+const urlOptions = {alphabet: 'base64url', omitPadding: true} as const;
+
+/**
+ * Decode Base64url while retaining support for mixed alphabets.
+ * @param str Base64url string.
+ * @returns Bytes.
+ */
+export function base64urltoU8Modern(str: string): Uint8Array<ArrayBuffer> {
+  if (str.includes('+') || str.includes('/')) {
+    str = str.replaceAll('+', '-').replaceAll('/', '_');
   }
-  return btoa(binary);
+  return Uint8Array.fromBase64(str, urlOptions);
+}
+
+/**
+ * Encode bytes using native Base64url support.
+ * @param bytes Bytes.
+ * @returns Unpadded Base64url.
+ */
+export function u8toBase64urlModern(bytes: Uint8Array): string {
+  return bytes.toBase64(urlOptions);
 }
 
 /**

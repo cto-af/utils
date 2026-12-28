@@ -48,20 +48,20 @@ const u8toBase64: (u8: Uint8Array) => string =
  * @returns Bytes.
  * @throws {SyntaxError} If the Base64 string is invalid.
  */
-function base64urltoU8(str: string): Uint8Array {
-  return base64toU8(str.replaceAll('-', '+').replaceAll('_', '/'));
-}
+const base64urltoU8: (str: string) => Uint8Array<ArrayBuffer> =
+  typeof Uint8Array.fromBase64 === 'function' ?
+    /* c8 ignore next */ impl.base64urltoU8Modern :
+    /* c8 ignore next */ impl.base64urltoU8;
 
 /**
  * Encode bytes as unpadded Base64url.
  * @param u8 Bytes.
  * @returns Base64url string.
  */
-function u8toBase64url(u8: Uint8Array): string {
-  return u8toBase64(u8).replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replace(/[=]{1,2}$/, '');
-}
+const u8toBase64url: (u8: Uint8Array) => string =
+  typeof Uint8Array.prototype.toBase64 === 'function' ?
+    /* c8 ignore next */ impl.u8toBase64urlModern :
+    /* c8 ignore next */ impl.u8toBase64url;
 
 /**
  * Concatenate multiple Uint8Arrays into a single buffer.

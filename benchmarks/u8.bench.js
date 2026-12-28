@@ -29,10 +29,10 @@ for (const size of [32, 1024, 16384]) {
   run('base64toU8 fallback', () => impl.base64toU8(base64));
   run('u8toBase64 native', () => u8.u8toBase64(bytes));
   run('u8toBase64 fallback', () => impl.u8toBase64(bytes));
-  run('base64urltoU8 wrapper', () => u8.base64urltoU8(base64url));
-  run('base64urltoU8 native', () => Uint8Array.fromBase64(base64url, url));
-  run('u8toBase64url wrapper', () => u8.u8toBase64url(bytes));
-  run('u8toBase64url native', () => bytes.toBase64(url));
+  run('base64urltoU8 native', () => u8.base64urltoU8(base64url));
+  run('base64urltoU8 fallback', () => impl.base64urltoU8(base64url));
+  run('u8toBase64url native', () => u8.u8toBase64url(bytes));
+  run('u8toBase64url fallback', () => impl.u8toBase64url(bytes));
   run('u8toUBigInt native hex', () => u8.u8toUBigInt(bytes));
   run('u8toUBigInt DataView', () => impl.u8toUBigIntDV(bytes));
   run('uBigIntToU8', () => u8.uBigIntToU8(value));
