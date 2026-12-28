@@ -25,6 +25,10 @@ for (const size of [32, 1024, 16384]) {
   // Bound the work for slower conversions on large inputs.
   const run = (name, fn, count = 1048576 / size) => measure(`${name} (${size} B)`, fn, count);
 
+  const view = new DataView(bytes.buffer);
+  run('toDataView buffer', () => u8.toDataView(bytes.buffer), 100000);
+  run('toDataView typed array', () => u8.toDataView(bytes), 100000);
+  run('toDataView DataView', () => u8.toDataView(view), 100000);
   run('utf8ToU8', () => u8.utf8ToU8(text));
   run('u8toUtf8', () => u8.u8toUtf8(utf8));
   run('hexToU8 native', () => u8.hexToU8(hex));

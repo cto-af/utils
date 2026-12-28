@@ -1,5 +1,23 @@
 import * as impl from './u8Impl.ts';
 
+/**
+ * Get a DataView over a buffer or the exact byte range of an existing view.
+ * @template T Backing buffer type.
+ * @param input Buffer, typed array, or DataView.
+ * @returns A view sharing the input's memory.
+ */
+export function toDataView<T extends ArrayBufferLike>(
+  input: T | ArrayBufferView<T>
+): DataView<T> {
+  if (input instanceof DataView) {
+    return input as DataView<T>;
+  }
+  if (ArrayBuffer.isView(input)) {
+    return new DataView(input.buffer, input.byteOffset, input.byteLength);
+  }
+  return new DataView(input);
+}
+
 let utf8Encoder: TextEncoder | undefined;
 let utf8Decoder: TextDecoder | undefined;
 

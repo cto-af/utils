@@ -3,6 +3,7 @@ import {
   base64toU8,
   base64urltoU8,
   hexToU8,
+  toDataView,
   u8compare,
   u8concat,
   u8equal,
@@ -222,4 +223,26 @@ test('UTF-8 replaces malformed input without carrying state between calls', () =
   assert.deepEqual(utf8ToU8('\uD800'), Uint8Array.of(0xef, 0xbf, 0xbd));
   assert.equal(u8toUtf8(Uint8Array.of(0xc3)), '\uFFFD');
   assert.equal(u8toUtf8(Uint8Array.of(0xa9)), '\uFFFD');
+});
+
+test('toDataView shares the entire buffer and reuses a DataView', () => {
+  const buffer = new ArrayBuffer(8);
+  const view = toDataView(buffer);
+  assert(view instanceof DataView);
+  assert.equal(view.buffer, buffer);
+  assert.equal(view.byteLength, 8);
+  assert.equal(toDataView(view), view);
+  assert.equal(toDataView(new ArrayBuffer(0)).byteLength, 0);
+});
+
+test('toDataView preserves the byte range of a typed array', () => {
+  const bytes = new Uint8Array(8);
+  const words = new Uint16Array(bytes.buffer, 2, 2);
+  const view = toDataView(words);
+  assert.equal(view.byteOffset, 2);
+  assert.equal(view.byteLength, 4);
+  view.setUint8(3, 255);
+  assert.equal(bytes[5], 255);
+  assert.throws(() => view.getUint8(4), RangeError);
+  assert.equal(toDataView(bytes.subarray(3, 3)).byteLength, 0);
 });
