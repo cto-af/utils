@@ -95,6 +95,21 @@ const u8toUBigInt = (typeof Uint8Array.prototype.toHex === 'function') ?
   /* c8 ignore next */ impl.u8toUBigIntHex :
   /* c8 ignore next */ impl.u8toUBigIntDV;
 
+/**
+ * Encode an unsigned bigint as big-endian bytes.
+ *
+ * @param value Nonnegative integer to encode.
+ * @returns Minimal big-endian bytes, with zero encoded as a single zero byte.
+ * @throws {RangeError} If the value is negative.
+ */
+export function uBigIntToU8(value: bigint): Uint8Array<ArrayBuffer> {
+  if (value < 0n) {
+    throw new RangeError('Expected an unsigned bigint');
+  }
+  const hex = value.toString(16);
+  return hexToU8(hex.length % 2 ? `0${hex}` : hex);
+}
+
 export {
   base64toU8,
   base64urltoU8,

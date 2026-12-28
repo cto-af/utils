@@ -8,6 +8,7 @@ import {
   u8toBase64url,
   u8toHex,
   u8toUBigInt,
+  uBigIntToU8,
 } from '../lib/u8.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -126,3 +127,15 @@ for (const [name, convert] of [
     assert.equal(convert(bytes.subarray(1, 17)), expected);
   });
 }
+
+test('uBigIntToU8 uses minimal unsigned big-endian bytes', () => {
+  assert.deepEqual(uBigIntToU8(0n), Uint8Array.of(0));
+  assert.deepEqual(uBigIntToU8(255n), Uint8Array.of(255));
+  assert.deepEqual(uBigIntToU8(256n), Uint8Array.of(1, 0));
+  const value = 0x123456789abcdef012345n;
+  assert.equal(u8toUBigInt(uBigIntToU8(value)), value);
+});
+
+test('uBigIntToU8 rejects negative values', () => {
+  assert.throws(() => uBigIntToU8(-1n), RangeError);
+});
