@@ -16,6 +16,7 @@ export default [
       '**/*.d.ts',
       'lib/**',
       'docs/**',
+      'benchmarks/results.json',
     ],
   },
   ...es6,

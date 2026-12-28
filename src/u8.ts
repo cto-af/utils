@@ -1,5 +1,29 @@
 import * as impl from './u8Impl.ts';
 
+let utf8Encoder: TextEncoder | undefined;
+let utf8Decoder: TextDecoder | undefined;
+
+/**
+ * Encode a string as UTF-8, replacing unpaired surrogates with U+FFFD.
+ * @param str String to encode.
+ * @returns UTF-8 bytes.
+ */
+export function utf8ToU8(str: string): Uint8Array<ArrayBuffer> {
+  utf8Encoder ??= new TextEncoder();
+  return utf8Encoder.encode(str);
+}
+
+/**
+ * Decode UTF-8, preserving a leading U+FEFF and replacing malformed
+ * sequences with U+FFFD.
+ * @param bytes UTF-8 bytes.
+ * @returns Decoded string.
+ */
+export function u8toUtf8(bytes: Uint8Array): string {
+  utf8Decoder ??= new TextDecoder('utf-8', {ignoreBOM: true});
+  return utf8Decoder.decode(bytes);
+}
+
 /**
  * Convert hex string to bytes.
  *

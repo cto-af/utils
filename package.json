@@ -23,7 +23,7 @@
   },
   "scripts": {
     "prebenchmark": "npm run ts",
-    "benchmark": "node --experimental-bench --bench --bench-warmup=4 --bench-samples=10 benchmarks/*.bench.js",
+    "benchmark": "node --experimental-bench --bench --bench-reporter=./benchmarks/reporter.js --bench-warmup=4 --bench-samples=10 benchmarks/*.bench.js",
     "clean": "rm -rf coverage docs lib",
     "lint": "eslint .",
     "pretest": "npm run ts -- --inlineSourceMap",
@@ -35,7 +35,7 @@
     "posttest:all": "npm run posttest",
     "docs": "typedoc",
     "ts": "tsc",
-    "build": "npm run test && npm run lint && npm run docs && npm pack --dry-run"
+    "build": "npm run test && npm run lint && npm run docs && npm run benchmark"
   },
   "devDependencies": {
     "@cto.af/eslint-config": "^7.0.7",

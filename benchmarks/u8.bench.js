@@ -6,6 +6,8 @@ const url = {alphabet: 'base64url', omitPadding: true};
 
 for (const size of [32, 1024, 16384]) {
   const bytes = Uint8Array.from({length: size}, (_, i) => (i * 73) + 255);
+  const text = 'abé😀'.repeat(size / 8);
+  const utf8 = u8.utf8ToU8(text);
   const hex = bytes.toHex();
   const base64 = bytes.toBase64();
   const base64url = bytes.toBase64(url);
@@ -21,6 +23,8 @@ for (const size of [32, 1024, 16384]) {
   // Bound the work for slower conversions on large inputs.
   const run = (name, fn, count = 1048576 / size) => measure(`${name} (${size} B)`, fn, count);
 
+  run('utf8ToU8', () => u8.utf8ToU8(text));
+  run('u8toUtf8', () => u8.u8toUtf8(utf8));
   run('hexToU8 native', () => u8.hexToU8(hex));
   run('hexToU8 fallback', () => impl.hexToU8(hex));
   run('u8toHex native', () => u8.u8toHex(bytes));

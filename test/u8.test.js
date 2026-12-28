@@ -9,7 +9,9 @@ import {
   u8toBase64url,
   u8toHex,
   u8toUBigInt,
+  u8toUtf8,
   uBigIntToU8,
+  utf8ToU8,
 } from '../lib/u8.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -169,4 +171,34 @@ test('uBigIntToU8 uses minimal unsigned big-endian bytes', () => {
 
 test('uBigIntToU8 rejects negative values', () => {
   assert.throws(() => uBigIntToU8(-1n), RangeError);
+});
+
+test('UTF-8 handles empty strings and multibyte characters', () => {
+  assert.deepEqual(utf8ToU8(''), new Uint8Array());
+  assert.equal(u8toUtf8(new Uint8Array()), '');
+  const text = 'Aé€😀';
+  const bytes = Uint8Array.of(
+    0xff,
+    0x41,
+    0xc3,
+    0xa9,
+    0xe2,
+    0x82,
+    0xac,
+    0xf0,
+    0x9f,
+    0x98,
+    0x80,
+    0xff
+  );
+  const view = bytes.subarray(1, -1);
+  assert.deepEqual(utf8ToU8(text), view);
+  assert.equal(u8toUtf8(view), text);
+  assert.equal(u8toUtf8(utf8ToU8('\uFEFFabc')), '\uFEFFabc');
+});
+
+test('UTF-8 replaces malformed input without carrying state between calls', () => {
+  assert.deepEqual(utf8ToU8('\uD800'), Uint8Array.of(0xef, 0xbf, 0xbd));
+  assert.equal(u8toUtf8(Uint8Array.of(0xc3)), '\uFFFD');
+  assert.equal(u8toUtf8(Uint8Array.of(0xa9)), '\uFFFD');
 });

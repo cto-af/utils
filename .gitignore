@@ -3,3 +3,5 @@ coverage/
 docs/
 lib/
 node_modules/
+benchmarks/results.json
+benchmarks/results.json.*.tmp

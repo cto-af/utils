@@ -24,3 +24,18 @@ operations per second after four warmup samples and ten measured samples.
 
 The byte benchmarks use the same prepared inputs for each implementation
 at 32 bytes, 1 KiB, and 16 KiB. Compare rates at the same input size.
+
+The reporter groups byte operations by input size and shows native and
+fallback implementations on adjacent rows. Rates are operations per second
+(K = thousand, M = million). The ± percentage gives the half-width of the
+95% confidence interval relative to the mean.
+
+Outside CI, each successful run without skipped cases saves the summaries
+in `benchmarks/results.json` (ignored by Git). The first run establishes
+a baseline. Later runs compare matching names and sizes before replacing
+that file. Failed or filtered runs leave the baseline intact.
+
+The change table compares median operations per second. To reduce noise,
+the faster median's lower confidence bound must exceed 1.25 times the
+slower median's upper bound. Positive percentages indicate speedups and
+negative percentages indicate slowdowns. These notices do not fail the build.
