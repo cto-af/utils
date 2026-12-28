@@ -1,5 +1,14 @@
 import * as impl from '../lib/u8Impl.js';
-import {hexToU8, u8toHex} from '../lib/u8.js';
+import {
+  base64toU8,
+  base64urltoU8,
+  hexToU8,
+  u8concat,
+  u8toBase64,
+  u8toBase64url,
+  u8toHex,
+  u8toUBigInt,
+} from '../lib/u8.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -24,3 +33,96 @@ test('u8', async () => {
     assert.deepEqual(res, new Uint8Array([0, 1, 2, 0xff]));
   });
 });
+
+for (const [name, encode, decode] of [
+  ['Base64', u8toBase64, base64toU8],
+  ['Base64 fallback', impl.u8toBase64, impl.base64toU8],
+]) {
+  test(name, () => {
+    const bytes = new Uint8Array([0, 1, 2, 0xff]);
+    for (const [len, encoded] of ['', 'AA==', 'AAE=', 'AAEC', 'AAEC/w=='].entries()) {
+      const view = bytes.subarray(0, len);
+      assert.equal(encode(view), encoded);
+      assert.deepEqual(decode(encoded), view);
+    }
+    assert.deepEqual(decode('AAEC /w'), bytes);
+    assert.throws(() => decode('!'), SyntaxError);
+  });
+}
+
+test('Base64url', () => {
+  const bytes = new Uint8Array([0xfb, 0xff, 0xff]);
+  for (const [len, encoded] of ['', '-w', '-_8', '-___'].entries()) {
+    const view = bytes.subarray(0, len);
+    assert.equal(u8toBase64url(view), encoded);
+    assert.deepEqual(base64urltoU8(encoded), view);
+  }
+  assert.deepEqual(base64urltoU8('-_8='), bytes.subarray(0, 2));
+  assert.throws(() => base64urltoU8('!'), SyntaxError);
+});
+
+test('u8concat returns an empty Uint8Array for no inputs', () => {
+  assert.deepEqual(u8concat([]), new Uint8Array());
+});
+
+test('u8concat copies a single input', () => {
+  const input = Uint8Array.of(1, 2);
+  const result = u8concat([input]);
+  assert.deepEqual(result, input);
+  result[0] = 3;
+  assert.equal(input[0], 1);
+});
+
+test('u8concat preserves view boundaries and order across empty arrays', () => {
+  const bytes = Uint8Array.of(0, 1, 2, 0xff);
+  const result = u8concat([
+    bytes.subarray(2),
+    new Uint8Array(),
+    bytes.subarray(0, 2),
+  ]);
+  assert.deepEqual(result, Uint8Array.of(2, 0xff, 0, 1));
+});
+
+test('u8concat rejects non-Uint8Array inputs', () => {
+  assert.throws(() => u8concat([Uint8Array.of(1), [2]]), TypeError);
+  assert.throws(() => u8concat([new Uint16Array(2)]), TypeError);
+});
+
+for (const [name, convert] of [
+  ['u8toUBigInt', u8toUBigInt],
+  ['u8toUBigIntDV', impl.u8toUBigIntDV],
+  ['u8toUBigIntHex', impl.u8toUBigIntHex],
+]) {
+  const skip = convert === impl.u8toUBigIntHex && typeof Uint8Array.prototype.toHex !== 'function';
+  test(name, {skip}, () => {
+    assert.equal(convert(new Uint8Array()), 0n);
+    assert.equal(convert(Uint8Array.of(0xff)), 255n);
+    assert.equal(convert(Uint8Array.of(0, 1, 2)), 0x0102n);
+
+    // Exercise complete 64-bit chunks and trailing bytes at a nonzero offset.
+    const bytes = Uint8Array.of(
+      0xaa,
+      0x80,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      0xbb
+    );
+    assert.equal(convert(bytes.subarray(1, 9)), 0x8001020304050607n);
+    assert.equal(convert(bytes.subarray(1, 10)), 0x800102030405060708n);
+    const expected = 0x800102030405060708090a0b0c0d0e0fn;
+    assert.equal(convert(bytes.subarray(1, 17)), expected);
+  });
+}

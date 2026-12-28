@@ -115,11 +115,8 @@ export interface PromiseWithResolvers<T> {
   reject(reason?: any): void;
 }
 
-const noOp = (): void => undefined;
-
 /**
- * Polyfill for Promise.withResolvers.  Once node 22 is the minimum version,
- * this should be removed.
+ * Use Promise.withResolvers when available, with a fallback for older runtimes.
  *
  * @template T Return type for resolve.
  * @returns An object containing a new Promise object and two functions to
@@ -127,8 +124,13 @@ const noOp = (): void => undefined;
  *   executor of the Promise() constructor.
  */
 export function promiseWithResolvers<T>(): PromiseWithResolvers<T> {
-  let resolve: (value: T | PromiseLike<T>) => void = noOp;
-  let reject: (reason?: any) => void = noOp;
+  if (typeof Promise.withResolvers === 'function') {
+    return Promise.withResolvers<T>();
+  }
+
+  // The Promise constructor runs the executor synchronously.
+  let resolve!: PromiseWithResolvers<T>['resolve'];
+  let reject!: PromiseWithResolvers<T>['reject'];
   const promise = new Promise<T>((res, rej) => {
     resolve = res;
     reject = rej;
@@ -298,4 +300,16 @@ export function select<T>(
     }
   }
   return res;
+}
+
+/**
+ * Is the current system big-endian?  Tested for, rather than using a node
+ * built-in.
+ *
+ * @returns True if system is big-endian.
+ */
+export function isBigEndian(): boolean {
+  const array = new Uint8Array(4);
+  const view = new Uint32Array(array.buffer);
+  return !((view[0] = 1) & array[0]);
 }

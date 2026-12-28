@@ -2,6 +2,7 @@ import {
   AssertionError,
   assertDisjoint,
   errCode,
+  isBigEndian,
   isCI,
   isErrno,
   nameSet,
@@ -9,6 +10,7 @@ import {
   select,
 } from '../lib/index.js';
 import assert from 'node:assert/strict';
+import {endianness} from 'node:os';
 import test from 'node:test';
 
 test('isErrno', () => {
@@ -41,15 +43,22 @@ test('isCI', () => {
   globalThis.process = p;
 });
 
-test('promiseWithResolvers', async () => {
+async function checkResolvers() {
   const p = promiseWithResolvers();
-  p.resolve(-1);
-  const ret = await p.promise;
-  assert.equal(ret, -1);
-
   const r = promiseWithResolvers();
+  p.resolve(-1);
+  assert.equal(await p.promise, -1);
+
   r.reject(new Error('foo'));
-  await assert.rejects(() => r.promise, /foo/);
+  await assert.rejects(r.promise, /foo/);
+}
+
+test('promiseWithResolvers', checkResolvers);
+
+test('promiseWithResolvers fallback', t => {
+  t.mock.method(Promise, 'withResolvers');
+  delete Promise.withResolvers;
+  return checkResolvers();
 });
 
 test('nameSet', () => {
@@ -107,4 +116,8 @@ test('select', () => {
   );
   assert.throws(() => select({a: 1}, null), /Invalid set/);
   assert.throws(() => select({a: 1}, 'foo'));
+});
+
+test('isBigEndian matches the host byte order', () => {
+  assert.equal(isBigEndian(), endianness() === 'BE');
 });
