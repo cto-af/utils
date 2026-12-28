@@ -35,7 +35,7 @@
     "posttest:all": "npm run posttest",
     "docs": "typedoc",
     "ts": "tsc -b",
-    "build": "npm run test && npm run lint && npm run docs && npm run benchmark"
+    "build": "npm run test && npm run lint && npm run docs"
   },
   "devDependencies": {
     "@cto.af/bench": "^0.0.0",
