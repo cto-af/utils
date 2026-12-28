@@ -110,6 +110,28 @@ export function uBigIntToU8(value: bigint): Uint8Array<ArrayBuffer> {
   return hexToU8(hex.length % 2 ? `0${hex}` : hex);
 }
 
+/**
+ * Compare two byte arrays, stopping at the first difference.
+ *
+ * @param a First array.
+ * @param b Second array.
+ * @returns Whether both arrays contain the same bytes in the same order.
+ */
+export function u8equal(a: Uint8Array, b: Uint8Array): boolean {
+  if (a === b) {
+    return true;
+  }
+  if (a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export {
   base64toU8,
   base64urltoU8,

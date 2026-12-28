@@ -4,6 +4,7 @@ import {
   base64urltoU8,
   hexToU8,
   u8concat,
+  u8equal,
   u8toBase64,
   u8toBase64url,
   u8toHex,
@@ -12,6 +13,16 @@ import {
 } from '../lib/u8.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
+test('u8equal compares only the bytes within each view', () => {
+  const bytes = Uint8Array.of(0, 255, 0, 255);
+  assert.equal(u8equal(new Uint8Array(), new Uint8Array()), true);
+  assert.equal(u8equal(bytes, bytes.slice()), true);
+  assert.equal(u8equal(bytes.subarray(0, 2), bytes.subarray(2)), true);
+  assert.equal(u8equal(bytes.subarray(0, 2), bytes.subarray(1, 3)), false);
+  assert.equal(u8equal(bytes, bytes.subarray(0, 3)), false);
+  assert.equal(u8equal(bytes, Uint8Array.of(0, 255, 0, 1)), false);
+});
 
 test('u8', async () => {
   await test('u8toHex', () => {
